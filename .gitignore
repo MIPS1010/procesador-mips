@@ -1,0 +1,10 @@
+# ModelSim
+work/
+transcript
+*.wlf
+*.vstf
+*.mpf
+*.mti
+modelsim.ini
+# Python
+__pycache__/
