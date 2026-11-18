@@ -10,7 +10,7 @@ wire [31:0] SalidaMux5, PC_siguiente;
 
 
 wire [31:0] PC_mas4_ID, instruccion_ID;
-wire RegDst, jump, Brach, BranchNE, BranchGTZ;
+wire RegDst, jump, Branch, BranchNE, BranchGTZ;
 wire MemRead, MemtoReg, MemWrite, ALUSrc, en_BR;
 wire [2:0] ALUOp;
 wire [1:0] WB_ID;
@@ -32,7 +32,7 @@ wire [1:0] WB_MEM;
 wire [4:0] M_MEM;
 wire [31:0] DirBranch_MEM, Resultado_MEM, DR2_MEM, Data_out_MEM;
 wire [4:0] AW_MEM;
-wire zero_MEM, PCSrc_MEM;
+wire zero_MEM, PCSrc;
 
 
 wire [1:0] WB_WB;
@@ -56,7 +56,7 @@ wire BranchNE_MEM = M_MEM[3];
 wire BranchGTZ_MEM = M_MEM[2];
 wire MemRead_MEM = M_MEM[1];
 wire MemWrite_MEM = M_MEM[0];
-wire en_BR_MEM = WB_MEM[1];
+wire en_BR_WB = WB_WB[1];
 wire MemtoReg_WB = WB_WB[0];
 
 
@@ -118,7 +118,7 @@ UnidadControl UC(
     .en_BR(en_BR)
 );
 
-assign WB_ID = {MemtoReg, en_BR};
+assign WB_ID = {en_BR, MemtoReg};
 assign M_ID = {Branch, BranchNE, BranchGTZ, MemRead, MemWrite};
 assign EX_ID = {RegDst, ALUOp, ALUSrc};
 
@@ -167,7 +167,7 @@ Mux2a1_5 Mux2(
     .Entrada0(rt_EX),
     .Entrada1(rd_EX),
     .Sel(RegDst_EX),
-    .Salida(AW_ALU)
+    .Salida(AW_EX)
 );
 
 Mux2a1 Mux3(
@@ -208,7 +208,7 @@ EX_MEM buf_EX_MEM(
     .zero_in(zero_EX),
     .ALU_result_in(Resultado_EX),
     .DR2_in(DR2_EX),
-    .Aw_in(AW_ALU),
+    .Aw_in(AW_EX),
     .WB_out(WB_MEM),
     .M_out(M_MEM),
     .DirBranch_out(DirBranch_MEM),
@@ -250,4 +250,3 @@ Mux2a1 Mux1(
 );
 
 endmodule
-
