@@ -1,7 +1,7 @@
 `timescale 1ns/1ns
 
 module UnidadControl(
-    input [5:0] op,
+    input [5:0] Op,
     output reg RegDst,
     output reg jump,
     output reg Branch,
@@ -18,10 +18,10 @@ module UnidadControl(
 always @(*)
 begin
 
-    regDst = 0; jump = 0; Branch = 0; BranchNE = 0; BranchGTZ = 0; 
+    RegDst = 0; jump = 0; Branch = 0; BranchNE = 0; BranchGTZ = 0; 
     MemRead = 0; MemtoReg = 0; ALUOp = 3'b000; MemWrite = 0; ALUSrc = 0; en_BR = 0;
 
-    case (op)
+    case (Op)
         6'b000000: begin // R-type
             RegDst = 1;
             ALUOp = 3'b010;

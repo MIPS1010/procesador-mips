@@ -2,7 +2,7 @@
 
 module DatapathSegmentado(
     input clk,
-    input rst,
+    input rst
 );
 
 wire [31:0] PC_IF, PC_mas4_IF, instruccion_IF;
@@ -40,17 +40,17 @@ wire [31:0] Resultado_WB, Data_out_WB, DW;
 wire [4:0] AW_WB;
 
 
-wire [5:0] op   =  Instruccion_ID[31:26];
-wire [4:0] rs   =  Instruccion_ID[25:21];
-wire [4:0] rt   =  Instruccion_ID[20:16];
-wire [4:0] rd   =  Instruccion_ID[15:11];
-wire [15:0] Inmediate =  Instruccion_ID[15:0];
-wire [25:0] Index =  Instruccion_ID[25:0];
+wire [5:0] op   =  instruccion_ID[31:26];
+wire [4:0] rs   =  instruccion_ID[25:21];
+wire [4:0] rt   =  instruccion_ID[20:16];
+wire [4:0] rd   =  instruccion_ID[15:11];
+wire [15:0] Inmediate =  instruccion_ID[15:0];
+wire [25:0] Index =  instruccion_ID[25:0];
 
 
-wire RegDst_EX = Ex_EX[4];
-wire [2:0] ALUOp_EX = Ex_EX[3:1];
-wire ALUSrc_EX = Ex_EX[0];
+wire RegDst_EX = EX_EX[4];
+wire [2:0] ALUOp_EX = EX_EX[3:1];
+wire ALUSrc_EX = EX_EX[0];
 wire Branch_MEM = M_MEM[4];
 wire BranchNE_MEM = M_MEM[3];
 wire BranchGTZ_MEM = M_MEM[2];
@@ -98,9 +98,9 @@ IF_ID buf_IF_ID(
     .clk(clk),
     .rst(rst),
     .PC_mas4_in(PC_mas4_IF),
-    .instruccion_in(instruccion_IF),
+    .Instruccion_in(instruccion_IF),
     .PC_mas4_out(PC_mas4_ID),
-    .instruccion_out(instruccion_ID)
+    .Instruccion_out(instruccion_ID)
 );
 
 UnidadControl UC(
@@ -122,7 +122,7 @@ assign WB_ID = {MemtoReg, en_BR};
 assign M_ID = {Branch, BranchNE, BranchGTZ, MemRead, MemWrite};
 assign EX_ID = {RegDst, ALUOp, ALUSrc};
 
-BancoRegistros BR(
+BancoRegistro BR(
     .clk(clk),
     .en_BR(en_BR_WB),
     .AR1(rs),
@@ -134,8 +134,8 @@ BancoRegistros BR(
 );
 
 SignExt SE(
-    .Inmediate(Inmediate),
-    .Ext(Ext_ID)
+    .Entrada(Inmediate),
+    .Salida(Ext_ID)
 );
 
 assign DirJump = {PC_mas4_ID[31:28], Index, 2'b00};
@@ -179,16 +179,16 @@ Mux2a1 Mux3(
 
 ALUControl AC(
     .ALUOp(ALUOp_EX),
-    .Funct(Ext_EX[5:0]),
-    .ALUctl(ALUctl)
+    .funct(Ext_EX[5:0]),
+    .ALUControl(ALUctl)
 );
 
 ALU alu(
     .A(DR1_EX),
     .B(B_ALU),
-    .ALUctl(ALUctl),
+    .ALUControl(ALUctl),
     .Resultado(Resultado_EX),
-    .zero(zero_EX)
+    .Zero(zero_EX)
 );
 
 assign Desplazamiento = {Ext_EX[29:0], 2'b00};
@@ -222,7 +222,7 @@ MemoriaDatos MD(
     .clk(clk),
     .MemRead(MemRead_MEM),
     .MemWrite(MemWrite_MEM),
-    .Direccion(Resultado_MEM),
+    .direccion(Resultado_MEM),
     .Data_in(DR2_MEM),
     .Data_out(Data_out_MEM)
 );
@@ -233,11 +233,11 @@ MEM_WB buf_MEM_WB(
     .clk(clk),
     .rst(rst),
     .WB_in(WB_MEM),
-    .Resultado_in(Resultado_MEM),
+    .ALU_result_in(Resultado_MEM),
     .Data_out_in(Data_out_MEM),
     .Aw_in(AW_MEM),
     .WB_out(WB_WB),
-    .Resultado_out(Resultado_WB),
+    .ALU_result_out(Resultado_WB),
     .Data_out_out(Data_out_WB),
     .Aw_out(AW_WB)
 );

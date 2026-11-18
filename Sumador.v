@@ -3,9 +3,9 @@
 module Sumador (
     input [31:0] A,
     input [31:0] B,
-    output [31:0] resultado
+    output [31:0] Resultado
 );
 
-assign resultado = A + B;
-
+assign Resultado = A + B;
+    
 endmodule

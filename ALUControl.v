@@ -25,7 +25,6 @@ begin
                 6'b101010: ALUControl = 3'b111; // SLT (Set on Less Than)
                 default:   ALUControl = 3'b010; // nop
             endcase
-        end
         default: ALUControl = 3'b010;
     endcase
 end

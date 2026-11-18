@@ -8,3 +8,4 @@ transcript
 modelsim.ini
 # Python
 __pycache__/
+*.bak
