@@ -1,0 +1,1033 @@
+/* ==========================================================================
+   SIMULADOR PROCESADOR MIPS 32-BITS SEGMENTADO (5 ETAPAS) - ESTILOS
+   ========================================================================== */
+
+:root {
+    --bg-main: #0b0f19;
+    --bg-card: #111827;
+    --bg-card-sub: #1f2937;
+    --bg-input: #0f172a;
+    --border-color: #374151;
+    --border-subtle: #1e293b;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --text-bright: #ffffff;
+
+    /* Colores por Etapa del Pipeline */
+    --c-if: #0284c7;
+    --c-if-glow: rgba(56, 189, 248, 0.35);
+    --c-id: #8b5cf6;
+    --c-id-glow: rgba(168, 85, 247, 0.35);
+    --c-ex: #f59e0b;
+    --c-ex-glow: rgba(245, 158, 11, 0.35);
+    --c-mem: #ef4444;
+    --c-mem-glow: rgba(239, 68, 68, 0.35);
+    --c-wb: #10b981;
+    --c-wb-glow: rgba(16, 185, 129, 0.35);
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Principal */
+.header-bar {
+    background: linear-gradient(180deg, #111827 0%, #0b0f19 100%);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-badge {
+    background: linear-gradient(135deg, #0284c7, #8b5cf6);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* Barra de Controles de Simulación */
+.controls-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card-sub);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn:hover {
+    background: #374151;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: #0284c7;
+    border-color: #0369a1;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0369a1;
+}
+
+.btn-success {
+    background: #059669;
+    border-color: #047857;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #047857;
+}
+
+.btn-danger {
+    background: #dc2626;
+    border-color: #b91c1c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-left: 8px;
+    border-left: 1px solid var(--border-color);
+}
+
+.speed-control input[type="range"] {
+    width: 80px;
+    accent-color: #0284c7;
+    cursor: pointer;
+}
+
+/* Indicadores de Estado Superior (PC, Ciclo) */
+.status-chips {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: var(--font-mono);
+}
+
+.chip-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-weight: 600;
+}
+
+.chip-val {
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+/* Pestañas de Navegación */
+.nav-tabs {
+    display: flex;
+    gap: 4px;
+    background: #0f172a;
+    padding: 8px 24px 0 24px;
+    border-bottom: 1px solid var(--border-color);
+    overflow-x: auto;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    color: var(--text-main);
+}
+
+.tab-btn.active {
+    color: #38bdf8;
+    border-bottom-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.05);
+    border-radius: 6px 6px 0 0;
+}
+
+/* Contenido Principal de Pestañas */
+.main-container {
+    flex: 1;
+    padding: 20px 24px;
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.2s ease;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   VISTA 1: RUTA DE DATOS Y ESTADO DEL PIPELINE
+   ========================================================================== */
+
+/* Diagrama SVG */
+.datapath-canvas-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.canvas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.canvas-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-bright);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.canvas-legend {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.dot-if { background: var(--c-if); }
+.dot-id { background: var(--c-id); }
+.dot-ex { background: var(--c-ex); }
+.dot-mem { background: var(--c-mem); }
+.dot-wb { background: var(--c-wb); }
+
+.svg-wrapper {
+    width: 100%;
+    background: #070b14;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    padding: 8px;
+}
+
+/* Estilos internos para el SVG del Datapath */
+.stage-header {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+.stage-if { fill: #38bdf8; }
+.stage-id { fill: #c084fc; }
+.stage-ex { fill: #fbbf24; }
+.stage-mem { fill: #f87171; }
+.stage-wb { fill: #34d399; }
+
+.pipeline-buffer {
+    fill: #1e293b;
+    stroke: #475569;
+    stroke-width: 1.5;
+}
+
+.buffer-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    fill: #94a3b8;
+    letter-spacing: 2px;
+}
+
+.svg-box {
+    fill: #111827;
+    stroke: #374151;
+    stroke-width: 1.5;
+    transition: all 0.2s ease;
+}
+
+.pc-box { stroke: #0284c7; }
+.rom-box { stroke: #0284c7; }
+.ctrl-box { stroke: #8b5cf6; }
+.ctrl-box-active { stroke: #ef4444; fill: rgba(239, 68, 68, 0.15); }
+.reg-box { stroke: #8b5cf6; }
+.signext-box { stroke: #8b5cf6; }
+.ram-box { stroke: #ef4444; }
+.ram-write { stroke: #f59e0b; fill: rgba(245, 158, 11, 0.15); }
+.ram-read { stroke: #0284c7; fill: rgba(2, 132, 199, 0.15); }
+
+.svg-alu {
+    fill: #1f2937;
+    stroke: #f59e0b;
+    stroke-width: 1.5;
+}
+
+.alu-text {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    fill: #fbbf24;
+}
+
+.svg-mux {
+    fill: #1e293b;
+    stroke: #64748b;
+    stroke-width: 1.5;
+}
+
+.mux-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: #94a3b8;
+}
+
+.component-title {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    fill: #f1f5f9;
+}
+
+.component-sub {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: #94a3b8;
+}
+
+.pin-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: #cbd5e1;
+}
+
+.wire {
+    stroke: #475569;
+    stroke-width: 1.5;
+    transition: stroke 0.2s ease;
+}
+
+.wire-active {
+    stroke: #38bdf8;
+    stroke-width: 2.2;
+    filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.6));
+}
+
+.wire-branch {
+    stroke: #f43f5e;
+    stroke-width: 2.2;
+    filter: drop-shadow(0 0 3px rgba(244, 63, 94, 0.6));
+}
+
+.wire-wb-active {
+    stroke: #10b981;
+    stroke-width: 2.2;
+    filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.6));
+}
+
+.val-badge {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: #94a3b8;
+    font-weight: 600;
+}
+
+.val-active {
+    fill: #38bdf8;
+    font-weight: 700;
+}
+
+/* Grilla de Paneles de Estado Inferior */
+.state-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.panel-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.panel-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.panel-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tarjetas de los 4 Buffers de Segmentación */
+.buffers-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.buffer-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.buffer-card.active-ifid { border-top: 3px solid var(--c-if); }
+.buffer-card.active-idex { border-top: 3px solid var(--c-id); }
+.buffer-card.active-exmem { border-top: 3px solid var(--c-ex); }
+.buffer-card.active-memwb { border-top: 3px solid var(--c-mem); }
+
+.buffer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.buffer-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-bright);
+    font-family: var(--font-mono);
+}
+
+.buffer-status-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--bg-card-sub);
+    color: var(--text-muted);
+}
+
+.buffer-status-badge.valid {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+}
+
+.buffer-inst {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: #38bdf8;
+    background: #0f172a;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.buffer-data-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+}
+
+.buffer-data-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+    border-bottom: 1px dashed var(--border-subtle);
+}
+
+.buffer-data-row span:first-child {
+    color: var(--text-muted);
+}
+
+.buffer-data-row span:last-child {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+/* Desglose de Campos de Instrucción */
+.inst-fields-breakdown {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.field-box {
+    flex: 1;
+    min-width: 60px;
+    background: var(--bg-card-sub);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+}
+
+.field-box.field-op { border-color: #0284c7; }
+.field-box.field-rs { border-color: #8b5cf6; }
+.field-box.field-rt { border-color: #ec4899; }
+.field-box.field-rd { border-color: #10b981; }
+.field-box.field-shamt { border-color: #64748b; }
+.field-box.field-funct { border-color: #f59e0b; }
+.field-box.field-imm { border-color: #f59e0b; }
+
+.field-name {
+    font-size: 9px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.field-bin {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-bright);
+    margin: 2px 0;
+}
+
+.field-dec {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: #38bdf8;
+}
+
+/* Grilla de Señales de Control */
+.signals-chips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 8px;
+}
+
+.sig-chip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card-sub);
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+    font-size: 11px;
+    font-family: var(--font-mono);
+}
+
+.sig-chip.sig-high {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: #0284c7;
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+.sig-chip.sig-branch {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #f87171;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   VISTA 2: EDITOR Y ENSAMBLADOR
+   ========================================================================== */
+
+.editor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.editor-pane, .assembly-table-pane {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.select-program {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.editor-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.code-textarea {
+    width: 100%;
+    height: 480px;
+    background: #070b14;
+    color: #e2e8f0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    outline: none;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.code-textarea:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+}
+
+.editor-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.assembly-table-wrapper {
+    max-height: 520px;
+    overflow-y: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.data-table th {
+    background: var(--bg-card-sub);
+    color: var(--text-muted);
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.data-table tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.data-table tr.current-pc-row {
+    background: rgba(56, 189, 248, 0.15) !important;
+    border-left: 3px solid #38bdf8;
+}
+
+.nop-tag {
+    color: #f59e0b;
+    font-size: 10px;
+}
+
+/* ==========================================================================
+   VISTA 3: BANCO DE REGISTROS Y MEMORIA DE DATOS
+   ========================================================================== */
+
+.memory-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.registers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 8px;
+    max-height: 580px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.reg-item-card {
+    background: var(--bg-card-sub);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: all 0.2s ease;
+}
+
+.reg-item-card.reg-updated {
+    animation: pulseUpdated 1.5s ease;
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.15);
+}
+
+@keyframes pulseUpdated {
+    0% { transform: scale(1.05); box-shadow: 0 0 12px rgba(16, 185, 129, 0.6); }
+    100% { transform: scale(1); box-shadow: none; }
+}
+
+.reg-item-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+.reg-name {
+    font-weight: 700;
+    color: #38bdf8;
+    font-family: var(--font-mono);
+}
+
+.reg-num {
+    color: var(--text-muted);
+}
+
+.reg-val-dec {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-bright);
+    font-family: var(--font-mono);
+}
+
+.reg-val-hex {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+}
+
+.memory-table-wrapper {
+    max-height: 580px;
+    overflow-y: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+}
+
+.mem-row-read {
+    background: rgba(2, 132, 199, 0.18) !important;
+}
+
+.mem-row-write {
+    background: rgba(245, 158, 11, 0.22) !important;
+}
+
+/* ==========================================================================
+   VISTA 4: DIAGRAMA DE SEGMENTACIÓN (GANTT) Y AUDITORÍA
+   ========================================================================== */
+
+.timeline-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.gantt-scroll-container {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: #070b14;
+    padding: 8px;
+}
+
+.gantt-table {
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    min-width: 800px;
+}
+
+.gantt-table th, .gantt-table td {
+    padding: 6px 10px;
+    text-align: center;
+    border: 1px solid var(--border-subtle);
+}
+
+.gantt-inst-col {
+    text-align: left !important;
+    white-space: nowrap;
+    background: var(--bg-card);
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 180px;
+}
+
+.cell-stage {
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 6px;
+    display: inline-block;
+    min-width: 38px;
+}
+
+.cell-if { background: var(--c-if); color: white; }
+.cell-id { background: var(--c-id); color: white; }
+.cell-ex { background: var(--c-ex); color: black; }
+.cell-mem { background: var(--c-mem); color: white; }
+.cell-wb { background: var(--c-wb); color: black; }
+
+.log-terminal {
+    background: #050811;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.log-entry {
+    line-height: 1.4;
+}
+
+.log-cycle {
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+.log-event {
+    color: #a7f3d0;
+}
+
+.log-branch {
+    color: #f87171;
+}
+
+/* ==========================================================================
+   VISTA 5: DOCUMENTACIÓN Y GUÍA NETLIFY / GITHUB
+   ========================================================================== */
+
+.docs-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.docs-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-bright);
+}
+
+.docs-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.docs-h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #38bdf8;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 6px;
+}
+
+.docs-card-step {
+    background: var(--bg-card-sub);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid #0284c7;
+    border-radius: 6px;
+    padding: 14px 18px;
+}
+
+.docs-code {
+    background: #070b14;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #38bdf8;
+    overflow-x: auto;
+}
+
+/* Responsividad */
+@media (max-width: 1024px) {
+    .buffers-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .editor-grid, .memory-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .controls-bar {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .buffers-container {
+        grid-template-columns: 1fr;
+    }
+}

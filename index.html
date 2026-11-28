@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Interactivo - Procesador MIPS 32-bit Segmentado (5 Etapas)</title>
+    <!-- Fuentes modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ======================================================================
+         BARRA SUPERIOR (HEADER Y CONTROLES)
+         ====================================================================== -->
+    <header class="header-bar">
+        <div class="brand-section">
+            <span class="brand-badge">Modalidad B</span>
+            <div>
+                <h1 class="brand-title">Simulador MIPS 32 bits Segmentado</h1>
+                <p class="brand-subtitle">Ruta de datos de 5 etapas en Verilog • IF • ID • EX • MEM • WB</p>
+            </div>
+        </div>
+
+        <!-- Controles de Simulación -->
+        <div class="controls-bar">
+            <button id="btn-reset" class="btn" title="Reiniciar al estado inicial (Ciclo 0, PC 0)">
+                Reiniciar
+            </button>
+            <button id="btn-step-cycle" class="btn btn-primary" title="Avanzar 1 ciclo de reloj (Etapa por Etapa)">
+                Paso Ciclo
+            </button>
+            <button id="btn-step-inst" class="btn" title="Avanzar 1 instrucción">
+                Instrucción
+            </button>
+            <button id="btn-run-pause" class="btn btn-success" title="Iniciar o pausar ejecución continua">
+                Ejecutar
+            </button>
+
+            <!-- Control de Velocidad -->
+            <div class="speed-control">
+                <span>Velocidad:</span>
+                <input id="speed-slider" type="range" min="100" max="1500" step="50" value="500">
+                <span id="speed-val-label">500ms</span>
+            </div>
+        </div>
+
+        <!-- Indicadores de Estado Global -->
+        <div class="status-chips">
+            <div class="chip">
+                <span class="chip-label">PC:</span>
+                <span id="disp-pc" class="chip-val">0x0000</span>
+                <span style="color:#64748b;">(<span id="disp-pc-dec">0</span>)</span>
+            </div>
+            <div class="chip">
+                <span class="chip-label">Ciclo:</span>
+                <span id="disp-cycle" class="chip-val">0</span>
+            </div>
+            <div class="chip">
+                <span class="chip-label">Tiempo:</span>
+                <span id="disp-time" class="chip-val">0 ns</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pestañas de Navegación -->
+    <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="tab-datapath">
+            Ruta de Datos & Estado
+        </button>
+        <button class="tab-btn" data-tab="tab-editor">
+            Editor & Ensamblador
+        </button>
+        <button class="tab-btn" data-tab="tab-memory">
+            Banco de Registros y RAM
+        </button>
+        <button class="tab-btn" data-tab="tab-timeline">
+            Diagrama de Ciclos (Gantt)
+        </button>
+    </nav>
+
+    <!-- ======================================================================
+         CONTENIDO PRINCIPAL
+         ====================================================================== -->
+    <main class="main-container">
+
+        <!-- ==================================================================
+             PESTAÑA 1: RUTA DE DATOS Y ESTADO DEL PIPELINE
+             ================================================================== -->
+        <div id="tab-datapath" class="tab-pane active">
+
+            <!-- Diagrama SVG de la Ruta de Datos -->
+            <div class="datapath-canvas-card">
+                <div class="canvas-header">
+                    <h2 class="canvas-title">
+                        Esquema Interactivo de la Ruta de Datos
+                    </h2>
+                    <div class="canvas-legend">
+                        <div class="legend-item"><span class="dot dot-if"></span> IF (Búsqueda)</div>
+                        <div class="legend-item"><span class="dot dot-id"></span> ID (Decodificación)</div>
+                        <div class="legend-item"><span class="dot dot-ex"></span> EX (Ejecución)</div>
+                        <div class="legend-item"><span class="dot dot-mem"></span> MEM (Memoria)</div>
+                        <div class="legend-item"><span class="dot dot-wb"></span> WB (Escritura)</div>
+                    </div>
+                </div>
+                <div id="datapath-svg-container" class="svg-wrapper">
+                    <!-- El SVG interactivo se genera dinámicamente aquí -->
+                </div>
+            </div>
+
+            <!-- Tarjetas de los 4 Buffers de Segmentación -->
+            <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--text-bright); text-transform: uppercase;">
+                Buffers del Pipeline (Registros de Segmentación)
+            </h3>
+            <div class="buffers-container">
+                <!-- Buffer IF/ID -->
+                <div class="buffer-card active-ifid">
+                    <div class="buffer-header">
+                        <span class="buffer-name">IF / ID Buffer</span>
+                        <span class="buffer-status-badge valid">IF_ID.v</span>
+                    </div>
+                    <div id="buf-ifid-inst" class="buffer-inst">nop</div>
+                    <div id="buf-ifid-data" class="buffer-data-list"></div>
+                </div>
+
+                <!-- Buffer ID/EX -->
+                <div class="buffer-card active-idex">
+                    <div class="buffer-header">
+                        <span class="buffer-name">ID / EX Buffer</span>
+                        <span class="buffer-status-badge valid">ID_EX.v</span>
+                    </div>
+                    <div id="buf-idex-inst" class="buffer-inst">nop</div>
+                    <div id="buf-idex-data" class="buffer-data-list"></div>
+                </div>
+
+                <!-- Buffer EX/MEM -->
+                <div class="buffer-card active-exmem">
+                    <div class="buffer-header">
+                        <span class="buffer-name">EX / MEM Buffer</span>
+                        <span class="buffer-status-badge valid">EX_MEM.v</span>
+                    </div>
+                    <div id="buf-exmem-inst" class="buffer-inst">nop</div>
+                    <div id="buf-exmem-data" class="buffer-data-list"></div>
+                </div>
+
+                <!-- Buffer MEM/WB -->
+                <div class="buffer-card active-memwb">
+                    <div class="buffer-header">
+                        <span class="buffer-name">MEM / WB Buffer</span>
+                        <span class="buffer-status-badge valid">MEM_WB.v</span>
+                    </div>
+                    <div id="buf-memwb-inst" class="buffer-inst">nop</div>
+                    <div id="buf-memwb-data" class="buffer-data-list"></div>
+                </div>
+            </div>
+
+            <!-- Grilla Inferior de Señales y Campos de Instrucción -->
+            <div class="state-grid-layout">
+                <!-- Señales de Control -->
+                <div class="panel-card">
+                    <div class="panel-card-header">
+                        <h3 class="panel-card-title">Señales de Control (UnidadControl.v)</h3>
+                    </div>
+                    <div id="control-signals-container" class="signals-chips-grid"></div>
+                </div>
+
+                <!-- Desglose de Campos de Instrucción -->
+                <div class="panel-card">
+                    <div class="panel-card-header">
+                        <h3 class="panel-card-title">Campos de la Instrucción y Bytes Leídos (IF)</h3>
+                        <span id="disp-bytes-leidos" style="font-size: 11px; font-family: var(--font-mono); color: #38bdf8;">Bytes: 00 00 00 00</span>
+                    </div>
+                    <div id="inst-fields-container" class="inst-fields-breakdown"></div>
+                    <div id="last-changes-banner" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-subtle); font-size: 12px; font-family: var(--font-mono); color: var(--text-muted);">
+                        Sin cambios en registros ni memoria en este ciclo.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================================================================
+             PESTAÑA 2: EDITOR Y ENSAMBLADOR
+             ================================================================== -->
+        <div id="tab-editor" class="tab-pane">
+            <div class="editor-grid">
+                <!-- Panel Izquierdo: Editor de Ensamblador -->
+                <div class="editor-pane">
+                    <div class="editor-toolbar">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <label for="select-program" style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Ejemplo:</label>
+                            <select id="select-program" class="select-program">
+                                <option value="proyecto_completo">1. Programa del Proyecto (17 Instrucciones)</option>
+                                <option value="mips101_basico">2. MIPS 101: Aritmética y Cargas</option>
+                                <option value="mips101_ciclo">3. MIPS 101: Bucle / Ciclo Acumulativo</option>
+                                <option value="mips101_saltos">4. MIPS 101: Ramas y Saltos</option>
+                                <option value="mips101_fibonacci">5. MIPS 101: Fibonacci en Memoria</option>
+                            </select>
+                        </div>
+
+                        <div class="editor-options">
+                            <label class="checkbox-label" title="Inserta automáticamente NOPs para evitar riesgos de datos y saltos, tal como lo hace decodificador.py">
+                                <input type="checkbox" id="chk-auto-nops" checked>
+                                <span>Insertar NOPs (evitar riesgos)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <textarea id="code-editor" class="code-textarea" spellcheck="false" placeholder="Escribe tu código ensamblador MIPS aquí..."></textarea>
+
+                    <div id="assemble-feedback" style="margin-top: 8px; font-size: 12px; font-family: var(--font-mono);"></div>
+
+                    <div class="editor-actions">
+                        <button id="btn-assemble" class="btn btn-primary">
+                            Ensamblar y Cargar
+                        </button>
+                        <button id="btn-upload-asm" class="btn">
+                            Cargar .asm
+                        </button>
+                        <input type="file" id="file-input-asm" accept=".asm,.txt" style="display: none;">
+                        <button id="btn-download-asm" class="btn">
+                            Descargar .asm
+                        </button>
+                        <button id="btn-download-txt" class="btn">
+                            Descargar instrucciones.txt
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Derecho: Código Máquina y Campos Ensamblados -->
+                <div class="assembly-table-pane">
+                    <div class="panel-card-header">
+                        <h3 class="panel-card-title">Código Binario / Máquina ($readmemb)</h3>
+                    </div>
+                    <div class="assembly-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>PC</th>
+                                    <th>Hex</th>
+                                    <th>Campos Binarios (32b)</th>
+                                    <th>Mnemónico</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assembly-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================================================================
+             PESTAÑA 3: BANCO DE REGISTROS Y MEMORIA RAM
+             ================================================================== -->
+        <div id="tab-memory" class="tab-pane">
+            <div class="memory-grid-layout">
+                <!-- Banco de 32 Registros -->
+                <div class="panel-card">
+                    <div class="panel-card-header">
+                        <h3 class="panel-card-title">Banco de Registros ($0 - $31)</h3>
+                        <span style="font-size: 11px; color: var(--text-muted);">BancoRegistro.v</span>
+                    </div>
+                    <div id="registers-grid-container" class="registers-grid"></div>
+                </div>
+
+                <!-- Memoria de Datos (RAM de 64 Palabras) -->
+                <div class="panel-card">
+                    <div class="panel-card-header">
+                        <h3 class="panel-card-title">Memoria de Datos (RAM: 64 palabras)</h3>
+                        <span style="font-size: 11px; color: var(--text-muted);">MemoriaRAM.v</span>
+                    </div>
+                    <div class="memory-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Palabra</th>
+                                    <th>Dirección Byte</th>
+                                    <th>Valor (Decimal)</th>
+                                    <th>Valor (Hexadecimal)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="memory-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================================================================
+             PESTAÑA 4: DIAGRAMA DE SEGMENTACIÓN (GANTT) Y LOG
+             ================================================================== -->
+        <div id="tab-timeline" class="tab-pane">
+            <div class="timeline-card">
+                <div class="panel-card-header">
+                    <h3 class="panel-card-title">Diagrama Espacio-Tiempo de Segmentación (Pipeline Gantt)</h3>
+                    <span style="font-size: 11px; color: var(--text-muted);">Evolución de instrucciones por ciclo de reloj</span>
+                </div>
+                <div class="gantt-scroll-container">
+                    <table class="gantt-table">
+                        <thead id="gantt-thead"></thead>
+                        <tbody id="gantt-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Terminal de Auditoría / Log -->
+            <div class="panel-card">
+                <div class="panel-card-header">
+                    <h3 class="panel-card-title">Registro de Auditoría y Eventos del Procesador</h3>
+                </div>
+                <div id="log-terminal-output" class="log-terminal"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Scripts de la Aplicación -->
+    <script src="mipsAssembler.js"></script>
+    <script src="mipsPipeline.js"></script>
+    <script src="mipsPrograms.js"></script>
+    <script src="mipsDatapathSVG.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
