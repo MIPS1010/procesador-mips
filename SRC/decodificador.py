@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Decodificador
+Decodificador MIPS - Proyecto final de Arquitectura de Computadoras
 
-Traduce un programa en ensamblador MIPS a binario. Cada instruccion queda
-en un renglon de 32 bits, listo para cargarse con $readmemb en la memoria
-de instrucciones.
+Traduce un programa en ensamblador MIPS a binario. La imagen tiene UN BYTE
+POR RENGLON, en big-endian (cada instruccion ocupa 4 renglones, del byte
+mas significativo al menos significativo), lista para cargarse con
+$readmemb en la memoria de instrucciones.
 
-Como el procesador es segmentado y no tiene adelantamiento, el decodificador
-mete solo los nop que hacen falta:
+El procesador resuelve los riesgos en hardware (unidad de riesgos y descarte
+en los saltos), asi que el programa se traduce tal cual, sin agregar nops.
+Con --con-nops mete los nop que necesitaria un pipeline SIN esa unidad:
   - 2 nop entre una instruccion que escribe un registro y la siguiente que
     lo lee (1 nop si hay otra instruccion en medio)
   - 3 nop despues de beq, bne y bgtz (el salto se decide en MEM)
   - 1 nop despues de j (el salto se decide en ID)
-Al final imprime donde los puso y por que.
 
-Uso:
-    python3 decodificador.py programa.asm
-    python3 decodificador.py programa.asm instrucciones.txt
-    python3 decodificador.py programa.asm instrucciones.txt --sin-nops
-        (traduce tal cual, sin agregar nada; sirve para ver que falla)
+Uso (desde la raiz del repo):
+    python3 SRC/decodificador.py SRC/ordenamiento.asm SRC/imagenes/ordenamiento.txt
+    python3 SRC/decodificador.py programa.asm                 (escribe instrucciones.txt)
+    python3 SRC/decodificador.py programa.asm salida.txt --con-nops
 
 Acepta:
   - Registros por numero ($0 - $31) o por nombre ($zero, $t0, $s1, ...)
@@ -28,6 +28,8 @@ Acepta:
   - lw/sw en las dos formas:  lw $1, 4($15)   y   lw $1, $15, #4
   - Inmediatos en decimal, negativos, hexadecimal (0x1F) o binario (0b101)
   - Las pseudoinstrucciones li y nop
+  - Codigos de la tabla de la consigna: add 0x21, sub 0x23, addi/addiu 0x09
+  - andi y ori con inmediato de 0 a 65535 (se extienden con ceros)
 """
 
 import re
@@ -40,8 +42,8 @@ TAM_MEMORIA = 128         # palabras de la memoria de instrucciones
 # ---------------------------------------------------------------------------
 
 TIPO_R = {                # op = 000000, se distinguen por el funct
-    'add': 0b100000,
-    'sub': 0b100010,
+    'add': 0b100001,      # 0x21, como la tabla de la consigna
+    'sub': 0b100011,      # 0x23
     'and': 0b100100,
     'or':  0b100101,
     'nor': 0b100111,
@@ -49,7 +51,8 @@ TIPO_R = {                # op = 000000, se distinguen por el funct
 }
 
 TIPO_I_ARIT = {           # op $rt, $rs, inmediato
-    'addi': 0b001000,
+    'addi':  0b001001,    # 0x09, como la tabla de la consigna
+    'addiu': 0b001001,    # mismo codigo que addi
     'slti': 0b001010,
     'andi': 0b001100,
     'ori':  0b001101,
@@ -216,9 +219,8 @@ def traducir(mnem, ops, pc, etiquetas, n):
         rt, rs = registro(ops[0], n), registro(ops[1], n)
         imm = numero(ops[2], n)
         if mnem in ('andi', 'ori'):
-            # El datapath solo tiene extension de signo, asi que un inmediato
-            # de 32768 en adelante se volveria negativo
-            en_rango(imm, 0, 32767, f'inmediato de {mnem}', n)
+            # andi y ori extienden con ceros: el inmediato va de 0 a 65535
+            en_rango(imm, 0, 65535, f'inmediato de {mnem}', n)
         else:
             en_rango(imm, -32768, 32767, f'inmediato de {mnem}', n)
         return formato_i(TIPO_I_ARIT[mnem], rs, rt, imm), 'I'
@@ -260,8 +262,11 @@ def traducir(mnem, ops, pc, etiquetas, n):
     if mnem == 'j':                             # j etiqueta
         cuantos(ops, 1, mnem, n)
         es_etiqueta, direccion = etiqueta_o_numero(ops[0], etiquetas, n)
-        if not es_etiqueta and direccion % 4:
+        if direccion % 4:
             raise ErrorEnsamblador(f"linea {n}: la direccion de j debe ser multiplo de 4")
+        if (direccion >> 28) != ((pc + 4) >> 28):
+            raise ErrorEnsamblador(
+                f"linea {n}: el destino de j ({direccion}) esta fuera de la region de 256 MiB de PC + 4")
         return formato_j(OP_J, direccion // 4), 'J'
 
     raise ErrorEnsamblador(f"linea {n}: instruccion desconocida '{mnem}'")
@@ -408,7 +413,7 @@ def ensamblar(lineas, con_nops=True):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    con_nops = '--sin-nops' not in sys.argv
+    con_nops = '--con-nops' in sys.argv
     if not args:
         print(__doc__)
         sys.exit(1)
@@ -425,15 +430,17 @@ def main():
         print(f"Error: {e}")
         sys.exit(1)
 
-    # Archivo para $readmemb: un renglon de 32 bits por instruccion
+    # Archivo para $readmemb: un byte por renglon, big-endian
     with open(salida, 'w', encoding='utf-8') as f:
         for pc, palabra, tipo, texto, motivo in resultado:
             nota = f'   <- agregado ({motivo})' if motivo else ''
-            f.write(f"{palabra:032b}  // {pc:3d}: {texto}{nota}\n")
+            for k, byte in enumerate(palabra.to_bytes(4, 'big')):
+                instruccion = f"   {texto}{nota}" if k == 0 else ""
+                f.write(f"{byte:08b}  // {pc + k:3d}: 0x{byte:02X}{instruccion}\n")
         if len(resultado) < TAM_MEMORIA:
-            f.write("// --- resto de la memoria: nop ---\n")
-            for _ in range(TAM_MEMORIA - len(resultado)):
-                f.write("0" * 32 + "\n")
+            f.write("// --- resto de la memoria: ceros ---\n")
+            for _ in range(4 * (TAM_MEMORIA - len(resultado))):
+                f.write("0" * 8 + "\n")
 
     # Listado en pantalla
     print(f"{'Dir':>4}  {'Hex':8}  {'Campos':40}  Instruccion")
@@ -447,13 +454,14 @@ def main():
 
     agregados = sum(r[1] for r in reporte)
     if not con_nops:
-        print("Sin nops agregados (--sin-nops): el programa se tradujo tal cual.")
+        print("Sin nops agregados: los riesgos los resuelve el hardware (--con-nops para agregarlos).")
     elif reporte:
         print(f"\nNops agregados: {agregados}")
         for n, cuantos_nop, motivo in reporte:
             print(f"  linea {n:>3}: {motivo}")
     print(f"{len(resultado)} palabras escritas en {salida} "
-          f"({len(resultado) - agregados} del programa + {agregados} nop agregados)")
+          f"({len(resultado) - agregados} del programa + {agregados} nop agregados), "
+          f"{4 * len(resultado)} bytes")
 
 
 if __name__ == '__main__':
