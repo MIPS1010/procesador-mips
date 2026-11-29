@@ -5,6 +5,7 @@ Procesador MIPS de 32 bits con pipeline de 5 etapas, escrito en Verilog y simula
 Proyecto final de Arquitectura de Computadoras (CUCEI, Universidad de Guadalajara), modalidad B: simulador web interactivo.
 
 - Versión evaluable: etiqueta [`v1.0`](https://github.com/MIPS1010/procesador-mips/tree/v1.0)
+- Simulador web: [mips1010.netlify.app](https://mips1010.netlify.app/)
 
 ## Equipo
 
