@@ -1,0 +1,4 @@
+# Entrada de borde: un solo elemento (el ciclo no da ni una vuelta)
+M 0 1
+M 4 42
+M 8 0

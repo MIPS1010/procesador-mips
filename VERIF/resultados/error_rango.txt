@@ -1,0 +1,2 @@
+$ python3 SRC/decodificador.py VERIF/pruebas/error_rango.asm
+Error: linea 3: inmediato de ori = 70000 esta fuera de rango [0, 65535]

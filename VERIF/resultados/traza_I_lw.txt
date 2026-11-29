@@ -1,0 +1,15 @@
+=== Traza de la instruccion en la direccion 0: 0x8c010000 ===
+Estado antes: $1 = 0
+Ciclo 1  IF   PC = 0  bytes mem[0..3] = 8c 01 00 00  ->  palabra 0x8c010000
+           IF/ID recibe: PC+4 = 4, Instruccion = 0x8c010000, valido = 1
+Ciclo 2  ID   campos: op=100011 rs=0 rt=1 rd=0 shamt=0 funct=000000  inmediato=0  index=65536
+           control: RegDst=0 jump=0 Branch=0 BranchNE=0 BranchGTZ=0 MemRead=1 MemtoReg=1 ALUOp=000 MemWrite=0 ALUSrc=1 en_BR=1 ExtCero=0
+           lee: DR1 = $0 = 0, DR2 = $1 = 0, Extendido = 0
+           ID/EX recibe: WB=11 M=00010 EX=00001 PC+4=4 DR1=0 DR2=0 Ext=0 rt=1 rd=0 valido=1
+Ciclo 3  EX   ALU: A = 0, B = 0 (ALUSrc=1), ALUctl = 010 -> Resultado = 0, zero = 1; destino AW = 1 (RegDst=0)
+           direccion de salto = PC+4 + 4*Ext = 4
+           EX/MEM recibe: WB=11 M=00010 DirBranch=4 zero=1 Resultado=0 DR2=0 AW=1 valido=1
+Ciclo 4  MEM  MemRead=1 MemWrite=0 direccion=0 Data_in=0 Data_out=8 ErrorDatos=0 PCSrc=0
+           MEM/WB recibe: WB=11 Data_out=8 Resultado=0 AW=1 valido=1
+Ciclo 5  WB   en_BR=1 MemtoReg=1  DW = 8  ->  $1 (se escribe a la mitad del ciclo)
+Estado despues: $1 = 8 (antes 0)

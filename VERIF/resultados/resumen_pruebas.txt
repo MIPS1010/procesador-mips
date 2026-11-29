@@ -1,0 +1,155 @@
+=================================================================
+Prueba:   VERIF/pruebas/prueba_isa.esp
+Programa: VERIF/pruebas/prueba_isa.txt
+  ok     $1 = 120
+  ok     $2 = 45
+  ok     $3 = 165
+  ok     $4 = 75
+  ok     $5 = 68
+  ok     $6 = 252
+  ok     $7 = 100
+  ok     $8 = 125
+  ok     $9 = 25
+  ok     $10 = 220
+  ok     $15 = 80
+  ok     $16 = 96
+  ok     $18 = -253
+  ok     $19 = 1
+  ok     $20 = 10
+  ok     $21 = 13
+  ok     $22 = 89
+  ok     $23 = 1
+  ok     $24 = 10
+  ok     $25 = 165
+  ok     $26 = 45
+  ok     $27 = 65535
+  ok     MD[96] = 165
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 95; 4 ciclos detenido por riesgo
+RESULTADO: PASA (24 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/prueba_zero.esp
+Programa: VERIF/pruebas/prueba_zero.txt
+  ok     $0 = 0
+  ok     $1 = 0
+  ok     $2 = 7
+  ok     $3 = 7
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 11; 2 ciclos detenido por riesgo
+RESULTADO: PASA (5 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/prueba_extension.esp
+Programa: VERIF/pruebas/prueba_extension.txt
+  ok     $1 = -1
+  ok     $2 = 65535
+  ok     $3 = 65535
+  ok     $4 = 32767
+  ok     $5 = -32768
+  ok     $6 = 1
+  ok     $7 = 100
+  ok     $8 = 780
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 15; 3 ciclos detenido por riesgo
+RESULTADO: PASA (9 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/prueba_memoria.esp
+Programa: VERIF/pruebas/prueba_memoria.txt
+  ok     $3 = 1234
+  ok     $4 = 120
+  ok     MD[200] = 1234
+  ok     MD[204] = 1234
+  ok     MD[84] = 120
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 14; 4 ciclos detenido por riesgo
+RESULTADO: PASA (6 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/prueba_ramas.esp
+Programa: VERIF/pruebas/prueba_ramas.txt
+  ok     $10 = 0
+  ok     $11 = 1
+  ok     $12 = 0
+  ok     $3 = 3
+  ok     $13 = 1
+  ok     $20 = 0
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 39; 8 ciclos detenido por riesgo
+RESULTADO: PASA (7 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/prueba_salto.esp
+Programa: VERIF/pruebas/prueba_salto.txt
+  ok     $1 = 1
+  ok     $5 = 0
+  ok     $6 = 0
+  ok     $7 = 7
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 8; 0 ciclos detenido por riesgo
+RESULTADO: PASA (5 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/prueba_riesgos.esp
+Programa: VERIF/pruebas/prueba_riesgos.txt
+  ok     $1 = 10
+  ok     $2 = 15
+  ok     $3 = 25
+  ok     $4 = 25
+  ok     $5 = 50
+  ok     $6 = 0
+  ok     $7 = 51
+  ok     MD[0] = 25
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 25; 10 ciclos detenido por riesgo
+RESULTADO: PASA (9 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/prueba_acceso_invalido.esp
+Programa: VERIF/pruebas/prueba_acceso_invalido.txt
+  ok     $1 = 82
+  ok     $2 = 5
+  ok     $3 = 0
+  ok     MD[80] = 500
+  ok     error = 1 (causa 2)
+  Ultimo cambio de registro o memoria en el ciclo 6; 2 ciclos detenido por riesgo
+RESULTADO: PASA (5 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/prueba_pc_invalido.esp
+Programa: VERIF/pruebas/prueba_pc_invalido.txt
+  ok     $1 = 3
+  ok     $2 = 0
+  ok     error = 1 (causa 1)
+  Ultimo cambio de registro o memoria en el ciclo 5; 0 ciclos detenido por riesgo
+RESULTADO: PASA (3 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/ordenamiento_normal.esp
+Programa: SRC/imagenes/ordenamiento.txt
+  ok     MD[0] = 8
+  ok     MD[4] = -20
+  ok     MD[8] = -5
+  ok     MD[12] = 0
+  ok     MD[16] = 7
+  ok     MD[20] = 12
+  ok     MD[24] = 12
+  ok     MD[28] = 34
+  ok     MD[32] = 99
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 609; 217 ciclos detenido por riesgo
+RESULTADO: PASA (10 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/ordenamiento_borde.esp
+Programa: SRC/imagenes/ordenamiento.txt
+  ok     MD[0] = 1
+  ok     MD[4] = 42
+  ok     MD[8] = 0
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 20; 11 ciclos detenido por riesgo
+RESULTADO: PASA (4 revisiones)
+=================================================================
+Prueba:   VERIF/pruebas/ordenamiento_inversa.esp
+Programa: SRC/imagenes/ordenamiento.txt
+  ok     MD[0] = 6
+  ok     MD[4] = 10
+  ok     MD[8] = 20
+  ok     MD[12] = 30
+  ok     MD[16] = 40
+  ok     MD[20] = 50
+  ok     MD[24] = 60
+  ok     error = 0 (causa 0)
+  Ultimo cambio de registro o memoria en el ciclo 341; 127 ciclos detenido por riesgo
+RESULTADO: PASA (8 revisiones)

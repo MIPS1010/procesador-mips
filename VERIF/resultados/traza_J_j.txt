@@ -1,0 +1,15 @@
+=== Traza de la instruccion en la direccion 92: 0x08000006 ===
+Ciclo 151  IF   PC = 92  bytes mem[92..95] = 08 00 00 06  ->  palabra 0x08000006
+           IF/ID recibe: PC+4 = 96, Instruccion = 0x08000006, valido = 1
+Ciclo 152  ID   campos: op=000010 rs=0 rt=0 rd=0 shamt=0 funct=000110  inmediato=6  index=6
+           control: RegDst=0 jump=1 Branch=0 BranchNE=0 BranchGTZ=0 MemRead=0 MemtoReg=0 ALUOp=000 MemWrite=0 ALUSrc=0 en_BR=0 ExtCero=0
+           lee: DR1 = $0 = 0, DR2 = $0 = 0, Extendido = 6
+           j: el siguiente PC es 24 y se descarta la instruccion que ya entro a IF
+           ID/EX recibe: WB=00 M=00000 EX=00000 PC+4=96 DR1=0 DR2=0 Ext=6 rt=0 rd=0 valido=1
+Ciclo 153  EX   ALU: A = 0, B = 0 (ALUSrc=0), ALUctl = 010 -> Resultado = 0, zero = 1; destino AW = 0 (RegDst=0)
+           direccion de salto = PC+4 + 4*Ext = 120
+           EX/MEM recibe: WB=00 M=00000 DirBranch=120 zero=1 Resultado=0 DR2=0 AW=0 valido=1
+Ciclo 154  MEM  MemRead=0 MemWrite=0 direccion=0 Data_in=0 Data_out=0 ErrorDatos=0 PCSrc=0
+           MEM/WB recibe: WB=00 Data_out=0 Resultado=0 AW=0 valido=1
+Ciclo 155  WB   en_BR=0  no escribe ningun registro
+Estado despues: no escribe registros ni memoria

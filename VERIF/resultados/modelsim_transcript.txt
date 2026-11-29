@@ -1,0 +1,371 @@
+# Loading project procesadorMIPS
+# reading /home/whaomi/intelFPGA/20.1/modelsim_ase/linuxaloem/../modelsim.ini
+# Loading project Procesador
+# Compile of ALU.v was successful.
+# Compile of ALUControl.v was successful.
+# Compile of BancoRegistro.v was successful.
+# Compile of DatapathSegmentado.v was successful.
+# Compile of EX_MEM.v was successful.
+# Compile of ID_EX.v was successful.
+# Compile of IF_ID.v was successful.
+# Compile of MEM_WB.v was successful.
+# Compile of MemoriaRAM.v was successful.
+# Compile of MemoriaROM.v was successful.
+# Compile of Mux2a1.v was successful.
+# Compile of Mux2a1_5.v was successful.
+# Compile of PC.v was successful.
+# Compile of SignExt.v was successful.
+# Compile of Sumador.v was successful.
+# Compile of UnidadControl.v was successful.
+# Compile of UnidadRiesgos.v was successful.
+# Compile of DatapathSegmentado_TB.v was successful.
+# Compile of tb_prueba.v was successful.
+# Compile of tb_traza.v was successful.
+# 20 compiles, 0 failed with no errors.
+vsim work.DatapathSegmentado_TB
+# vsim work.DatapathSegmentado_TB
+# Start time: 01:28:12 on Nov 29,2026
+# Loading work.DatapathSegmentado_TB
+# Loading work.DatapathSegmentado
+# Loading work.PC
+# Loading work.Sumador
+# Loading work.MemoriaInstrucciones
+# Loading work.Mux2a1
+# Loading work.IF_ID
+# Loading work.UnidadControl
+# Loading work.UnidadRiesgos
+# Loading work.BancoRegistro
+# Loading work.SignExt
+# Loading work.ID_EX
+# Loading work.Mux2a1_5
+# Loading work.ALUControl
+# Loading work.ALU
+# Loading work.EX_MEM
+# Loading work.MemoriaDatos
+# Loading work.MEM_WB
+do VERIF/wave.do
+# /DatapathSegmentado_TB/dut
+run -all
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/DatapathSegmentado_TB.v(27)
+#    Time: 16005 ns  Iteration: 0  Instance: /DatapathSegmentado_TB
+# Break in Module DatapathSegmentado_TB at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/DatapathSegmentado_TB.v line 27
+wave zoom full
+# {0 ns} {16805 ns}
+wave zoom range 0ns 800ns
+# {0 ns} {800 ns}
+quit -sim
+do VERIF/correr_pruebas.do
+# End time: 01:32:08 on Nov 29,2026, Elapsed time: 0:03:56
+# Errors: 0, Warnings: 6
+# VERIF/pruebas
+# vsim -quiet work.tb_prueba "+programa=VERIF/pruebas/prueba_isa.txt" "+datos=VERIF/pruebas/datos_isa.txt" "+esperado=VERIF/pruebas/prueba_isa.esp"
+# Start time: 01:32:08 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/prueba_isa.esp
+# Programa: VERIF/pruebas/prueba_isa.txt
+#   ok     $1 = 120
+#   ok     $2 = 45
+#   ok     $3 = 165
+#   ok     $4 = 75
+#   ok     $5 = 68
+#   ok     $6 = 252
+#   ok     $7 = 100
+#   ok     $8 = 125
+#   ok     $9 = 25
+#   ok     $10 = 220
+#   ok     $15 = 80
+#   ok     $16 = 96
+#   ok     $18 = -253
+#   ok     $19 = 1
+#   ok     $20 = 10
+#   ok     $21 = 13
+#   ok     $22 = 89
+#   ok     $23 = 1
+#   ok     $24 = 10
+#   ok     $25 = 165
+#   ok     $26 = 45
+#   ok     $27 = 65535
+#   ok     MD[96] = 165
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 95; 4 ciclos detenido por riesgo
+# RESULTADO: PASA (24 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:11 on Nov 29,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=VERIF/pruebas/prueba_zero.txt" "+datos=VERIF/pruebas/datos_isa.txt" "+esperado=VERIF/pruebas/prueba_zero.esp"
+# Start time: 01:32:11 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/prueba_zero.esp
+# Programa: VERIF/pruebas/prueba_zero.txt
+#   ok     $0 = 0
+#   ok     $1 = 0
+#   ok     $2 = 7
+#   ok     $3 = 7
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 11; 2 ciclos detenido por riesgo
+# RESULTADO: PASA (5 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:13 on Nov 29,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=VERIF/pruebas/prueba_extension.txt" "+datos=VERIF/pruebas/datos_isa.txt" "+esperado=VERIF/pruebas/prueba_extension.esp"
+# Start time: 01:32:13 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/prueba_extension.esp
+# Programa: VERIF/pruebas/prueba_extension.txt
+#   ok     $1 = -1
+#   ok     $2 = 65535
+#   ok     $3 = 65535
+#   ok     $4 = 32767
+#   ok     $5 = -32768
+#   ok     $6 = 1
+#   ok     $7 = 100
+#   ok     $8 = 780
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 15; 3 ciclos detenido por riesgo
+# RESULTADO: PASA (9 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:16 on Nov 29,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=VERIF/pruebas/prueba_memoria.txt" "+datos=VERIF/pruebas/datos_isa.txt" "+esperado=VERIF/pruebas/prueba_memoria.esp"
+# Start time: 01:32:16 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/prueba_memoria.esp
+# Programa: VERIF/pruebas/prueba_memoria.txt
+#   ok     $3 = 1234
+#   ok     $4 = 120
+#   ok     MD[200] = 1234
+#   ok     MD[204] = 1234
+#   ok     MD[84] = 120
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 14; 4 ciclos detenido por riesgo
+# RESULTADO: PASA (6 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:19 on Nov 29,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=VERIF/pruebas/prueba_ramas.txt" "+datos=VERIF/pruebas/datos_isa.txt" "+esperado=VERIF/pruebas/prueba_ramas.esp"
+# Start time: 01:32:19 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/prueba_ramas.esp
+# Programa: VERIF/pruebas/prueba_ramas.txt
+#   ok     $10 = 0
+#   ok     $11 = 1
+#   ok     $12 = 0
+#   ok     $3 = 3
+#   ok     $13 = 1
+#   ok     $20 = 0
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 39; 8 ciclos detenido por riesgo
+# RESULTADO: PASA (7 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:22 on Nov 29,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=VERIF/pruebas/prueba_salto.txt" "+datos=VERIF/pruebas/datos_isa.txt" "+esperado=VERIF/pruebas/prueba_salto.esp"
+# Start time: 01:32:22 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/prueba_salto.esp
+# Programa: VERIF/pruebas/prueba_salto.txt
+#   ok     $1 = 1
+#   ok     $5 = 0
+#   ok     $6 = 0
+#   ok     $7 = 7
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 8; 0 ciclos detenido por riesgo
+# RESULTADO: PASA (5 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:25 on Nov 29,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=VERIF/pruebas/prueba_riesgos.txt" "+datos=VERIF/pruebas/datos_isa.txt" "+esperado=VERIF/pruebas/prueba_riesgos.esp"
+# Start time: 01:32:25 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/prueba_riesgos.esp
+# Programa: VERIF/pruebas/prueba_riesgos.txt
+#   ok     $1 = 10
+#   ok     $2 = 15
+#   ok     $3 = 25
+#   ok     $4 = 25
+#   ok     $5 = 50
+#   ok     $6 = 0
+#   ok     $7 = 51
+#   ok     MD[0] = 25
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 25; 10 ciclos detenido por riesgo
+# RESULTADO: PASA (9 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:27 on Nov 29,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=VERIF/pruebas/prueba_acceso_invalido.txt" "+datos=VERIF/pruebas/datos_isa.txt" "+esperado=VERIF/pruebas/prueba_acceso_invalido.esp"
+# Start time: 01:32:27 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/prueba_acceso_invalido.esp
+# Programa: VERIF/pruebas/prueba_acceso_invalido.txt
+#   ok     $1 = 82
+#   ok     $2 = 5
+#   ok     $3 = 0
+#   ok     MD[80] = 500
+#   ok     error = 1 (causa 2)
+#   Ultimo cambio de registro o memoria en el ciclo 6; 2 ciclos detenido por riesgo
+# RESULTADO: PASA (5 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:29 on Nov 29,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=VERIF/pruebas/prueba_pc_invalido.txt" "+datos=VERIF/pruebas/datos_isa.txt" "+esperado=VERIF/pruebas/prueba_pc_invalido.esp"
+# Start time: 01:32:29 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/prueba_pc_invalido.esp
+# Programa: VERIF/pruebas/prueba_pc_invalido.txt
+#   ok     $1 = 3
+#   ok     $2 = 0
+#   ok     error = 1 (causa 1)
+#   Ultimo cambio de registro o memoria en el ciclo 5; 0 ciclos detenido por riesgo
+# RESULTADO: PASA (3 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:31 on Nov 29,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=SRC/imagenes/ordenamiento.txt" "+datos=SRC/datos/entrada_normal.txt" "+esperado=VERIF/pruebas/ordenamiento_normal.esp"
+# Start time: 01:32:31 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/ordenamiento_normal.esp
+# Programa: SRC/imagenes/ordenamiento.txt
+#   ok     MD[0] = 8
+#   ok     MD[4] = -20
+#   ok     MD[8] = -5
+#   ok     MD[12] = 0
+#   ok     MD[16] = 7
+#   ok     MD[20] = 12
+#   ok     MD[24] = 12
+#   ok     MD[28] = 34
+#   ok     MD[32] = 99
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 609; 217 ciclos detenido por riesgo
+# RESULTADO: PASA (10 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:34 on Nov 29,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=SRC/imagenes/ordenamiento.txt" "+datos=SRC/datos/entrada_borde.txt" "+esperado=VERIF/pruebas/ordenamiento_borde.esp"
+# Start time: 01:32:34 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/ordenamiento_borde.esp
+# Programa: SRC/imagenes/ordenamiento.txt
+#   ok     MD[0] = 1
+#   ok     MD[4] = 42
+#   ok     MD[8] = 0
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 20; 11 ciclos detenido por riesgo
+# RESULTADO: PASA (4 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:36 on Nov 29,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_prueba "+programa=SRC/imagenes/ordenamiento.txt" "+datos=SRC/datos/entrada_inversa.txt" "+esperado=VERIF/pruebas/ordenamiento_inversa.esp"
+# Start time: 01:32:36 on Nov 29,2026
+# =================================================================
+# Prueba:   VERIF/pruebas/ordenamiento_inversa.esp
+# Programa: SRC/imagenes/ordenamiento.txt
+#   ok     MD[0] = 6
+#   ok     MD[4] = 10
+#   ok     MD[8] = 20
+#   ok     MD[12] = 30
+#   ok     MD[16] = 40
+#   ok     MD[20] = 50
+#   ok     MD[24] = 60
+#   ok     error = 0 (causa 0)
+#   Ultimo cambio de registro o memoria en el ciclo 341; 127 ciclos detenido por riesgo
+# RESULTADO: PASA (8 revisiones)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v(130)
+#    Time: 15991 ns  Iteration: 0  Instance: /tb_prueba
+# Break in Module tb_prueba at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_prueba.v line 130
+# End time: 01:32:39 on Nov 29,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1
+# Listo. Resumen en VERIF/resultados/resumen_pruebas.txt
+do VERIF/correr_trazas.do
+# vsim -quiet work.tb_traza "+traza=0"
+# Start time: 01:34:12 on Nov 29,2026
+# === Traza de la instruccion en la direccion 0: 0x8c010000 ===
+# Estado antes: $1 = 0
+# Ciclo 1  IF   PC = 0  bytes mem[0..3] = 8c 01 00 00  ->  palabra 0x8c010000
+#            IF/ID recibe: PC+4 = 4, Instruccion = 0x8c010000, valido = 1
+# Ciclo 2  ID   campos: op=100011 rs=0 rt=1 rd=0 shamt=0 funct=000000  inmediato=0  index=65536
+#            control: RegDst=0 jump=0 Branch=0 BranchNE=0 BranchGTZ=0 MemRead=1 MemtoReg=1 ALUOp=000 MemWrite=0 ALUSrc=1 en_BR=1 ExtCero=0
+#            lee: DR1 = $0 = 0, DR2 = $1 = 0, Extendido = 0
+#            ID/EX recibe: WB=11 M=00010 EX=00001 PC+4=4 DR1=0 DR2=0 Ext=0 rt=1 rd=0 valido=1
+# Ciclo 3  EX   ALU: A = 0, B = 0 (ALUSrc=1), ALUctl = 010 -> Resultado = 0, zero = 1; destino AW = 1 (RegDst=0)
+#            direccion de salto = PC+4 + 4*Ext = 4
+#            EX/MEM recibe: WB=11 M=00010 DirBranch=4 zero=1 Resultado=0 DR2=0 AW=1 valido=1
+# Ciclo 4  MEM  MemRead=1 MemWrite=0 direccion=0 Data_in=0 Data_out=8 ErrorDatos=0 PCSrc=0
+#            MEM/WB recibe: WB=11 Data_out=8 Resultado=0 AW=1 valido=1
+# Ciclo 5  WB   en_BR=1 MemtoReg=1  DW = 8  ->  $1 (se escribe a la mitad del ciclo)
+# Estado despues: $1 = 8 (antes 0)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_traza.v(32)
+#    Time: 4005 ns  Iteration: 0  Instance: /tb_traza
+# Break in Module tb_traza at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_traza.v line 32
+# End time: 01:34:16 on Nov 29,2026, Elapsed time: 0:00:04
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_traza "+traza=8"
+# Start time: 01:34:16 on Nov 29,2026
+# === Traza de la instruccion en la direccion 8: 0x00212821 ===
+# Estado antes: $5 = 0
+# Ciclo 3  IF   PC = 8  bytes mem[8..11] = 00 21 28 21  ->  palabra 0x00212821
+#            IF/ID recibe: PC+4 = 12, Instruccion = 0x00212821, valido = 1
+# Ciclo 4  ID   campos: op=000000 rs=1 rt=1 rd=5 shamt=0 funct=100001  inmediato=10273  index=2172961
+#            control: RegDst=1 jump=0 Branch=0 BranchNE=0 BranchGTZ=0 MemRead=0 MemtoReg=0 ALUOp=010 MemWrite=0 ALUSrc=0 en_BR=1 ExtCero=0
+#            lee: DR1 = $1 = 0, DR2 = $1 = 0, Extendido = 10273
+#            DETENIDA por riesgo: lee un registro que una instruccion en EX o MEM todavia no escribe; a ID/EX entra una burbuja
+# Ciclo 5  ID   campos: op=000000 rs=1 rt=1 rd=5 shamt=0 funct=100001  inmediato=10273  index=2172961
+#            control: RegDst=1 jump=0 Branch=0 BranchNE=0 BranchGTZ=0 MemRead=0 MemtoReg=0 ALUOp=010 MemWrite=0 ALUSrc=0 en_BR=1 ExtCero=0
+#            lee: DR1 = $1 = 8, DR2 = $1 = 8, Extendido = 10273
+#            ID/EX recibe: WB=10 M=00000 EX=10100 PC+4=12 DR1=8 DR2=8 Ext=10273 rt=1 rd=5 valido=1
+# Ciclo 6  EX   ALU: A = 8, B = 8 (ALUSrc=0), ALUctl = 010 -> Resultado = 16, zero = 0; destino AW = 5 (RegDst=1)
+#            direccion de salto = PC+4 + 4*Ext = 41104
+#            EX/MEM recibe: WB=10 M=00000 DirBranch=41104 zero=0 Resultado=16 DR2=8 AW=5 valido=1
+# Ciclo 7  MEM  MemRead=0 MemWrite=0 direccion=16 Data_in=8 Data_out=0 ErrorDatos=0 PCSrc=0
+#            MEM/WB recibe: WB=10 Data_out=0 Resultado=16 AW=5 valido=1
+# Ciclo 8  WB   en_BR=1 MemtoReg=0  DW = 16  ->  $5 (se escribe a la mitad del ciclo)
+# Estado despues: $5 = 16 (antes 0)
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_traza.v(32)
+#    Time: 4005 ns  Iteration: 0  Instance: /tb_traza
+# Break in Module tb_traza at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_traza.v line 32
+# End time: 01:34:19 on Nov 29,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 1
+# vsim -quiet work.tb_traza "+traza=92"
+# Start time: 01:34:19 on Nov 29,2026
+# === Traza de la instruccion en la direccion 92: 0x08000006 ===
+# Ciclo 151  IF   PC = 92  bytes mem[92..95] = 08 00 00 06  ->  palabra 0x08000006
+#            IF/ID recibe: PC+4 = 96, Instruccion = 0x08000006, valido = 1
+# Ciclo 152  ID   campos: op=000010 rs=0 rt=0 rd=0 shamt=0 funct=000110  inmediato=6  index=6
+#            control: RegDst=0 jump=1 Branch=0 BranchNE=0 BranchGTZ=0 MemRead=0 MemtoReg=0 ALUOp=000 MemWrite=0 ALUSrc=0 en_BR=0 ExtCero=0
+#            lee: DR1 = $0 = 0, DR2 = $0 = 0, Extendido = 6
+#            j: el siguiente PC es 24 y se descarta la instruccion que ya entro a IF
+#            ID/EX recibe: WB=00 M=00000 EX=00000 PC+4=96 DR1=0 DR2=0 Ext=6 rt=0 rd=0 valido=1
+# Ciclo 153  EX   ALU: A = 0, B = 0 (ALUSrc=0), ALUctl = 010 -> Resultado = 0, zero = 1; destino AW = 0 (RegDst=0)
+#            direccion de salto = PC+4 + 4*Ext = 120
+#            EX/MEM recibe: WB=00 M=00000 DirBranch=120 zero=1 Resultado=0 DR2=0 AW=0 valido=1
+# Ciclo 154  MEM  MemRead=0 MemWrite=0 direccion=0 Data_in=0 Data_out=0 ErrorDatos=0 PCSrc=0
+#            MEM/WB recibe: WB=00 Data_out=0 Resultado=0 AW=0 valido=1
+# Ciclo 155  WB   en_BR=0  no escribe ningun registro
+# Estado despues: no escribe registros ni memoria
+# ** Note: $stop    : /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_traza.v(32)
+#    Time: 4005 ns  Iteration: 0  Instance: /tb_traza
+# Break in Module tb_traza at /home/whaomi/Documentos/ARQDCOM/procesador-mips/VERIF/tb_traza.v line 32
+# End time: 01:34:23 on Nov 29,2026, Elapsed time: 0:00:04
+# Errors: 0, Warnings: 1

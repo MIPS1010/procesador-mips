@@ -1,0 +1,6 @@
+# Debe terminar detenido por lw/sw invalido (causa 2)
+E 1 2
+R 1 82
+R 2 5
+R 3 0
+M 80 500

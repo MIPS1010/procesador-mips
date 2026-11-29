@@ -1,0 +1,19 @@
+=== Traza de la instruccion en la direccion 8: 0x00212821 ===
+Estado antes: $5 = 0
+Ciclo 3  IF   PC = 8  bytes mem[8..11] = 00 21 28 21  ->  palabra 0x00212821
+           IF/ID recibe: PC+4 = 12, Instruccion = 0x00212821, valido = 1
+Ciclo 4  ID   campos: op=000000 rs=1 rt=1 rd=5 shamt=0 funct=100001  inmediato=10273  index=2172961
+           control: RegDst=1 jump=0 Branch=0 BranchNE=0 BranchGTZ=0 MemRead=0 MemtoReg=0 ALUOp=010 MemWrite=0 ALUSrc=0 en_BR=1 ExtCero=0
+           lee: DR1 = $1 = 0, DR2 = $1 = 0, Extendido = 10273
+           DETENIDA por riesgo: lee un registro que una instruccion en EX o MEM todavia no escribe; a ID/EX entra una burbuja
+Ciclo 5  ID   campos: op=000000 rs=1 rt=1 rd=5 shamt=0 funct=100001  inmediato=10273  index=2172961
+           control: RegDst=1 jump=0 Branch=0 BranchNE=0 BranchGTZ=0 MemRead=0 MemtoReg=0 ALUOp=010 MemWrite=0 ALUSrc=0 en_BR=1 ExtCero=0
+           lee: DR1 = $1 = 8, DR2 = $1 = 8, Extendido = 10273
+           ID/EX recibe: WB=10 M=00000 EX=10100 PC+4=12 DR1=8 DR2=8 Ext=10273 rt=1 rd=5 valido=1
+Ciclo 6  EX   ALU: A = 8, B = 8 (ALUSrc=0), ALUctl = 010 -> Resultado = 16, zero = 0; destino AW = 5 (RegDst=1)
+           direccion de salto = PC+4 + 4*Ext = 41104
+           EX/MEM recibe: WB=10 M=00000 DirBranch=41104 zero=0 Resultado=16 DR2=8 AW=5 valido=1
+Ciclo 7  MEM  MemRead=0 MemWrite=0 direccion=16 Data_in=8 Data_out=0 ErrorDatos=0 PCSrc=0
+           MEM/WB recibe: WB=10 Data_out=0 Resultado=16 AW=5 valido=1
+Ciclo 8  WB   en_BR=1 MemtoReg=0  DW = 16  ->  $5 (se escribe a la mitad del ciclo)
+Estado despues: $5 = 16 (antes 0)

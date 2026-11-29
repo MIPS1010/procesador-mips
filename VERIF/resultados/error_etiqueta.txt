@@ -1,0 +1,2 @@
+$ python3 SRC/decodificador.py VERIF/pruebas/error_etiqueta.asm
+Error: linea 4: la etiqueta 'final' no esta definida

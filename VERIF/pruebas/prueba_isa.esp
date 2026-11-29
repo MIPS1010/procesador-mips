@@ -1,0 +1,24 @@
+# Un caso por instruccion. Datos: datos_isa.txt
+R 1 120
+R 2 45
+R 3 165
+R 4 75
+R 5 68
+R 6 252
+R 7 100
+R 8 125
+R 9 25
+R 10 220
+R 15 80
+R 16 96
+R 18 -253
+R 19 1
+R 20 10
+R 21 13
+R 22 89
+R 23 1
+R 24 10
+R 25 165
+R 26 45
+R 27 65535
+M 96 165
