@@ -9,3 +9,5 @@ modelsim.ini
 # Python
 __pycache__/
 *.bak
+# Archivos temporales de LibreOffice
+.~lock.*

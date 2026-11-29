@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1270" height="900" xmlns="http://www.w3.org/2000/svg" id="dp" viewBox="0 0 1270 900" role="img" aria-label="Datapath segmentado del procesador MIPS con sus buffers">
+<defs><marker id="dp-off" class="mk-off" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z"/></marker><marker id="dp-on" class="mk-on" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z"/></marker><marker id="dp-ctl" class="mk-ctl" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z"/></marker></defs><style>
+text{font-family:Arial,Helvetica,sans-serif}
+.w{fill:none;stroke:#3a3f45;stroke-width:1.6;stroke-linejoin:round}
+.dot{fill:#3a3f45}
+.mk-off path,.mk-on path{fill:#3a3f45}
+.mk-ctl path{fill:#2460B5}
+.blk{fill:#fff;stroke:#16202A;stroke-width:1.6}
+.ctlblk{stroke:#2460B5;stroke-width:2}
+.bname{font-weight:bold;font-size:13px;fill:#16202A}
+.bname.sm{font-size:12px}
+.lbl{font-family:Consolas,monospace;font-size:11px;fill:#5B6976}
+.port{font-family:Consolas,monospace;font-size:10.5px;fill:#5B6976}
+.bit{font-family:Consolas,monospace;font-size:10px;fill:#5B6976}
+.clk{fill:none;stroke:#5B6976;stroke-width:1.2}
+.tag rect{fill:#fff;stroke:#2460B5;stroke-width:1.2}
+.tag text{font-family:Consolas,monospace;font-weight:bold;font-size:11px;fill:#2460B5}
+.cw{fill:none;stroke:#2460B5;stroke-width:1.3}
+.ctltxt{font-family:Consolas,monospace;font-size:9.5px;fill:#2460B5}
+.buf rect{fill:#E6EBF0;stroke:#16202A;stroke-width:1.5}
+.buf line{stroke:#16202A}
+.comp{font-family:Consolas,monospace;font-size:10px;font-weight:bold;fill:#2460B5}
+.bufnom{font-family:Consolas,monospace;font-size:11.5px;font-weight:bold;fill:#16202A}
+.etapa-nom{font-weight:bold;font-size:15px;fill:#16202A}
+.nota{font-size:10.5px;fill:#5B6976}
+.nota.err{fill:#B3261E}
+.nota.sm{font-size:9.5px}
+.ancho{font-family:Consolas,monospace;font-size:10px;fill:#C4500F;font-weight:bold}
+.riesgo{fill:#E1EAF7;stroke:#2460B5;stroke-width:1.5}
+.leyenda{fill:#F5F7F9;stroke:#D3DAE1}
+.leg{font-size:11.5px;fill:#16202A}
+</style><rect x="0" y="0" width="1270" height="900" fill="#ffffff"/>
+<text class="etapa-nom" data-et-nom="if" x="148" y="20" text-anchor="middle">IF · búsqueda</text>
+
+<text class="etapa-nom" data-et-nom="id" x="458" y="20" text-anchor="middle">ID · decodificación</text>
+
+<text class="etapa-nom" data-et-nom="ex" x="756" y="20" text-anchor="middle">EX · ejecución</text>
+
+<text class="etapa-nom" data-et-nom="mem" x="1010" y="20" text-anchor="middle">MEM · memoria</text>
+
+<text class="etapa-nom" data-et-nom="wb" x="1199" y="20" text-anchor="middle">WB · escritura</text>
+
+<path class="w on" d="M120 364 L136 364" marker-end="url(#dp-on)"/>
+<path class="w on" d="M174 364 L200 364" marker-end="url(#dp-on)"/>
+<path class="w on" d="M184 364 L184 210 L200 210" marker-end="url(#dp-on)"/>
+<path class="w on" d="M188 262 L200 262" marker-end="url(#dp-on)"/>
+<path class="w on" d="M242 236 L296 236" marker-end="url(#dp-on)"/>
+<path class="w on" d="M264 236 L264 180 L28 180 L28 318 L48 318" marker-end="url(#dp-on)"/>
+<path class="w on" d="M288 380 L296 380" marker-end="url(#dp-on)"/>
+<path class="w on" d="M74 336 L94 336" marker-end="url(#dp-on)"/>
+<path class="w on" d="M324 380 L336 380"/>
+<path class="w on" d="M336 129 L336 640"/>
+<path class="w on" d="M336 129 L446 129" marker-end="url(#dp-on)"/>
+<path class="w off" d="M324 236 L331 236 A5 5 0 0 1 341 236 L592 236" marker-end="url(#dp-off)"/>
+<path class="w off" d="M336 196 L354 196" marker-end="url(#dp-off)"/>
+<path class="w off" d="M406 196 L424 196" marker-end="url(#dp-off)"/>
+<path class="w off" d="M470 236 L470 208" marker-end="url(#dp-off)"/>
+<path class="w off" d="M440 184 L440 134 A5 5 0 0 1 440 124 L440 76 L18 76 L18 354 L48 354" marker-end="url(#dp-off)"/>
+<path class="w on" d="M336 340 L420 340" marker-end="url(#dp-on)"/>
+<path class="w on" d="M336 380 L420 380" marker-end="url(#dp-on)"/>
+<path class="w on" d="M544 340 L592 340" marker-end="url(#dp-on)"/>
+<path class="w on" d="M544 420 L592 420" marker-end="url(#dp-on)"/>
+<path class="w on" d="M336 550 L430 550" marker-end="url(#dp-on)"/>
+<path class="w on" d="M522 550 L592 550" marker-end="url(#dp-on)"/>
+<path class="w off" d="M336 610 L592 610" marker-end="url(#dp-off)"/>
+<path class="w on" d="M336 640 L592 640" marker-end="url(#dp-on)"/>
+<path class="w off" d="M620 236 L732 236" marker-end="url(#dp-off)"/>
+<path class="w off" d="M708 286 L732 286" marker-end="url(#dp-off)"/>
+<path class="w off" d="M774 260 L892 260" marker-end="url(#dp-off)"/>
+<path class="w on" d="M620 550 L732 550" marker-end="url(#dp-on)"/>
+<path class="w off" d="M634 550 L634 425 A5 5 0 0 1 634 415 L634 345 A5 5 0 0 1 634 335 L634 286 L660 286" marker-end="url(#dp-off)"/>
+<path class="w off" d="M650 550 L650 452 L659 452 A5 5 0 0 1 669 452 L684 452" marker-end="url(#dp-off)"/>
+<path class="w on" d="M620 340 L732 340" marker-end="url(#dp-on)"/>
+<path class="w on" d="M620 420 L684 420" marker-end="url(#dp-on)"/>
+<path class="w off" d="M664 420 L664 512 L767 512 A5 5 0 0 1 777 512 L892 512" marker-end="url(#dp-off)"/>
+<path class="w on" d="M710 436 L732 436" marker-end="url(#dp-on)"/>
+<path class="w on" d="M772 532 L772 482" marker-end="url(#dp-on)"/>
+<path class="w off" d="M812 370 L892 370" marker-end="url(#dp-off)"/>
+<path class="w on" d="M812 420 L892 420" marker-end="url(#dp-on)"/>
+<path class="w off" d="M620 610 L684 610" marker-end="url(#dp-off)"/>
+<path class="w on" d="M620 640 L684 640" marker-end="url(#dp-on)"/>
+<path class="w on" d="M710 625 L892 625" marker-end="url(#dp-on)"/>
+<path class="w off" d="M920 260 L1084 260 L1084 108 A5 5 0 0 1 1084 98 L1084 62 L8 62 L8 394 L94 394" marker-end="url(#dp-off)"/>
+<path class="w off" d="M920 370 L932 370 L932 326 L980 326" marker-end="url(#dp-off)"/>
+<path class="w off" d="M920 420 L970 420" marker-end="url(#dp-off)"/>
+<path class="w on" d="M944 420 L944 350 L1100 350" marker-end="url(#dp-on)"/>
+<path class="w off" d="M920 512 L970 512" marker-end="url(#dp-off)"/>
+<path class="w off" d="M1070 460 L1100 460" marker-end="url(#dp-off)"/>
+<path class="w on" d="M920 625 L1100 625" marker-end="url(#dp-on)"/>
+<path class="w on" d="M1128 350 L1160 350" marker-end="url(#dp-on)"/>
+<path class="w off" d="M1128 460 L1160 460" marker-end="url(#dp-off)"/>
+<path class="w on" d="M1186 405 L1222 405 L1222 716 L392 716 L392 645 A5 5 0 0 1 392 635 L392 615 A5 5 0 0 1 392 605 L392 555 A5 5 0 0 1 392 545 L392 462 L420 462" marker-end="url(#dp-on)"/>
+<path class="w on" d="M1128 625 L1206 625 L1206 704 L397 704 A5 5 0 0 0 387 704 L376 704 L376 645 A5 5 0 0 1 376 635 L376 615 A5 5 0 0 1 376 605 L376 555 A5 5 0 0 1 376 545 L376 430 L420 430" marker-end="url(#dp-on)"/>
+<circle class="dot on" cx="184" cy="364" r="3.2"/>
+<circle class="dot on" cx="264" cy="236" r="3.2"/>
+<circle class="dot on" cx="336" cy="129" r="3.2"/>
+<circle class="dot off" cx="336" cy="196" r="3.2"/>
+<circle class="dot on" cx="336" cy="340" r="3.2"/>
+<circle class="dot on" cx="336" cy="380" r="3.2"/>
+<circle class="dot on" cx="336" cy="550" r="3.2"/>
+<circle class="dot on" cx="336" cy="610" r="3.2"/>
+<circle class="dot off" cx="470" cy="236" r="3.2"/>
+<circle class="dot off" cx="634" cy="550" r="3.2"/>
+<circle class="dot off" cx="650" cy="550" r="3.2"/>
+<circle class="dot off" cx="664" cy="420" r="3.2"/>
+<circle class="dot on" cx="944" cy="420" r="3.2"/>
+<polyline class="cw" points="500,103 592,103" marker-end="url(#dp-ctl)"/>
+<polyline class="cw" points="500,129 592,129" marker-end="url(#dp-ctl)"/>
+<polyline class="cw" points="500,155 592,155" marker-end="url(#dp-ctl)"/>
+<polyline class="cw" points="620,103 892,103" marker-end="url(#dp-ctl)"/>
+<polyline class="cw" points="620,129 892,129" marker-end="url(#dp-ctl)"/>
+<polyline class="cw" points="620,155 640,155" marker-end="url(#dp-ctl)"/>
+<polyline class="cw" points="920,103 1100,103" marker-end="url(#dp-ctl)"/>
+<polyline class="cw" points="920,129 940,129" marker-end="url(#dp-ctl)"/>
+<polyline class="cw" points="1128,103 1148,103" marker-end="url(#dp-ctl)"/>
+<polyline class="cw" points="1020,316 1032,316" marker-end="url(#dp-ctl)"/>
+<text class="ctltxt" x="646" y="159">RegDst · ALUOp · ALU_Src</text>
+<text class="ctltxt" x="946" y="133">Branch MemRead MemWrite</text>
+<text class="ctltxt" x="1154" y="107">en_BR</text>
+<text class="ctltxt" x="1154" y="120">MemToReg</text>
+<g class="part on"><rect class="blk" x="48" y="300" width="26" height="72" rx="13"/><text class="bit" x="61" y="322" text-anchor="middle">0</text><text class="bit" x="61" y="358" text-anchor="middle">1</text><text class="lbl" x="61" y="386" text-anchor="middle">Mux5</text></g>
+<g class="part on"><rect class="blk" x="94" y="316" width="26" height="96" rx="13"/><text class="bit" x="107" y="340" text-anchor="middle">0</text><text class="bit" x="107" y="398" text-anchor="middle">1</text><text class="lbl" x="107" y="426" text-anchor="middle">Mux4</text></g>
+<g class="part on"><rect class="blk" x="136" y="324" width="38" height="80" rx="4"/>
+<text class="bname" x="155.0" y="368.0" text-anchor="middle">PC</text>
+</g>
+<polyline class="clk" points="147,404 155,395 163,404"/>
+<g class="part on"><polygon class="blk" points="200,196 242,214 242,258 200,276 200,248 210,236 200,224"/><text class="bname" x="228" y="241" text-anchor="middle">+</text></g>
+<text class="lbl" x="194" y="256" text-anchor="middle">4</text>
+<g class="part on"><rect class="blk" x="200" y="300" width="88" height="150" rx="4"/>
+<text class="bname sm" x="244.0" y="371.0" text-anchor="middle">Memoria de</text>
+<text class="bname sm" x="244.0" y="387.0" text-anchor="middle">instrucciones</text>
+</g>
+<g class="part on"><ellipse class="blk ctlblk" cx="500" cy="129" rx="54" ry="30"/>
+<text class="bname sm" x="500" y="126" text-anchor="middle">Unidad de</text>
+<text class="bname sm" x="500" y="140" text-anchor="middle">Control</text>
+</g>
+<g class="part off"><ellipse class="blk" cx="380" cy="196" rx="26" ry="12"/>
+<text class="bname sm" x="380" y="200" text-anchor="middle">&lt;&lt;2</text>
+</g>
+<g class="part off"><rect class="blk" x="424" y="184" width="62" height="24" rx="12"/>
+<text class="bname" x="455.0" y="200.0" text-anchor="middle">concatena</text>
+</g>
+<text class="lbl" x="476" y="228">[31:28]</text>
+<g class="part on"><rect class="blk" x="420" y="300" width="124" height="180" rx="4"/>
+<text class="bname" x="482.0" y="386.0" text-anchor="middle">Banco de</text>
+<text class="bname" x="482.0" y="402.0" text-anchor="middle">Registros</text>
+</g>
+<text class="port" x="425" y="344" text-anchor="start">AR1</text>
+<text class="port" x="425" y="384" text-anchor="start">AR2</text>
+<text class="port" x="425" y="434" text-anchor="start">AW</text>
+<text class="port" x="425" y="466" text-anchor="start">DW</text>
+<text class="port" x="539" y="344" text-anchor="end">DR1</text>
+<text class="port" x="539" y="424" text-anchor="end">DR2</text>
+<g class="part on"><ellipse class="blk" cx="476" cy="550" rx="46" ry="18"/>
+<text class="bname sm" x="476" y="554" text-anchor="middle">Sign Ext</text>
+</g>
+<g class="part off"><ellipse class="blk" cx="684" cy="286" rx="24" ry="12"/>
+<text class="bname sm" x="684" y="290" text-anchor="middle">&lt;&lt;2</text>
+</g>
+<g class="part off"><polygon class="blk" points="732,220 774,238 774,282 732,300 732,272 742,260 732,248"/><text class="bname" x="760" y="265" text-anchor="middle">+</text></g>
+<g class="part on"><rect class="blk" x="684" y="404" width="26" height="64" rx="13"/><text class="bit" x="697" y="424" text-anchor="middle">0</text><text class="bit" x="697" y="456" text-anchor="middle">1</text><text class="lbl" x="697" y="484" text-anchor="middle">Mux3</text></g>
+<g class="part on"><polygon class="blk" points="732,316 812,356 812,460 732,500 732,420 744,408 732,396"/><text class="bname" x="786" y="413" text-anchor="middle">ALU</text></g>
+<text class="lbl zflbl" x="816" y="364">zf</text>
+<g class="part on"><ellipse class="blk" cx="772" cy="550" rx="40" ry="18"/>
+<text class="bname sm" x="772" y="547" text-anchor="middle">ALU</text>
+<text class="bname sm" x="772" y="561" text-anchor="middle">Control</text>
+</g>
+<g class="part on"><rect class="blk" x="684" y="596" width="26" height="58" rx="13"/><text class="bit" x="697" y="614" text-anchor="middle">0</text><text class="bit" x="697" y="644" text-anchor="middle">1</text><text class="lbl" x="697" y="668" text-anchor="middle">Mux2</text></g>
+<g class="part off"><rect class="blk" x="970" y="370" width="100" height="180" rx="4"/>
+<text class="bname" x="1020.0" y="390.0" text-anchor="middle">Memoria de</text>
+<text class="bname" x="1020.0" y="406.0" text-anchor="middle">Datos</text>
+</g>
+<text class="port" x="975" y="424" text-anchor="start">Address_In</text>
+<text class="port" x="975" y="516" text-anchor="start">Data_In</text>
+<text class="port" x="1065" y="464" text-anchor="end">Data_Out</text>
+<g class="part off"><path class="blk" d="M980 296 H1000 A20 20 0 0 1 1000 336 H980 Z"/></g>
+<g class="part on"><rect class="blk" x="1160" y="330" width="26" height="150" rx="13"/><text class="bit" x="1173" y="354" text-anchor="middle">0</text><text class="bit" x="1173" y="464" text-anchor="middle">1</text><text class="lbl" x="1173" y="496" text-anchor="middle">Mux1</text></g>
+<text class="lbl" x="340" y="174">[25:0] index</text>
+<text class="lbl" x="344" y="123">[31:26] op</text>
+<text class="lbl" x="344" y="334">[25:21] rs</text>
+<text class="lbl" x="344" y="374">[20:16] rt</text>
+<text class="lbl" x="344" y="544">[15:0] inmediato</text>
+<text class="lbl" x="404" y="604">[20:16] rt</text>
+<text class="lbl" x="404" y="634">[15:11] rd</text>
+<text class="lbl" x="250" y="230">PC+4</text>
+<text class="lbl" x="530" y="230">PC+4</text>
+<text class="lbl" x="188" y="72">DirJump</text>
+<text class="lbl" x="560" y="58">DirBranch</text>
+<text class="lbl" x="528" y="544">Extendido</text>
+<text class="lbl" x="560" y="731">DW (dato a escribir) /32</text>
+<text class="lbl" x="560" y="699">AW (registro destino) /5</text>
+<text class="lbl" x="822" y="414">Resultado</text>
+<text class="lbl" x="36" y="175">PC+4</text>
+<g class="buf"><rect x="296" y="90" width="28" height="600" rx="3"/>
+<text class="bufnom" transform="translate(314.0,678) rotate(-90)">IF/ID</text></g>
+<g class="buf"><rect x="592" y="90" width="28" height="600" rx="3"/>
+<line x1="592" y1="116" x2="620" y2="116"/><text class="comp" x="606.0" y="107" text-anchor="middle">WB</text>
+<line x1="592" y1="142" x2="620" y2="142"/><text class="comp" x="606.0" y="133" text-anchor="middle">M</text>
+<line x1="592" y1="168" x2="620" y2="168"/><text class="comp" x="606.0" y="159" text-anchor="middle">EX</text>
+<text class="bufnom" transform="translate(610.0,678) rotate(-90)">ID/EX</text></g>
+<g class="buf"><rect x="892" y="90" width="28" height="600" rx="3"/>
+<line x1="892" y1="116" x2="920" y2="116"/><text class="comp" x="906.0" y="107" text-anchor="middle">WB</text>
+<line x1="892" y1="142" x2="920" y2="142"/><text class="comp" x="906.0" y="133" text-anchor="middle">M</text>
+<text class="bufnom" transform="translate(910.0,678) rotate(-90)">EX/MEM</text></g>
+<g class="buf"><rect x="1100" y="90" width="28" height="600" rx="3"/>
+<line x1="1100" y1="116" x2="1128" y2="116"/><text class="comp" x="1114.0" y="107" text-anchor="middle">WB</text>
+<text class="bufnom" transform="translate(1118.0,678) rotate(-90)">MEM/WB</text></g>
+<polyline class="clk" points="302,690 310,681 318,690"/>
+<g class="tag"><rect x="35.0" y="277" width="52" height="18" rx="9"/><text x="61" y="290" text-anchor="middle">Jump</text></g>
+<g class="tag"><rect x="87.0" y="293" width="66" height="18" rx="9"/><text x="120" y="306" text-anchor="middle">PCSrc</text></g>
+<g class="tag"><rect x="662.0" y="575" width="70" height="18" rx="9"/><text x="697" y="588" text-anchor="middle">RegDst</text></g>
+<g class="tag"><rect x="656.0" y="383" width="76" height="18" rx="9"/><text x="694" y="396" text-anchor="middle">ALU_Src</text></g>
+<g class="tag"><rect x="744.0" y="573" width="92" height="18" rx="9"/><text x="790" y="586" text-anchor="middle">ALUOp</text></g>
+<g class="tag"><rect x="924.0" y="275" width="84" height="18" rx="9"/><text x="966" y="288" text-anchor="middle">Branch</text></g>
+<g class="tag"><rect x="1032.0" y="307" width="56" height="18" rx="9"/><text x="1060" y="320" text-anchor="middle">PCSrc</text></g>
+<g class="tag"><rect x="924.0" y="557" width="68" height="18" rx="9"/><text x="958" y="570" text-anchor="middle">MemRead</text></g>
+<g class="tag"><rect x="1015.0" y="557" width="74" height="18" rx="9"/><text x="1052" y="570" text-anchor="middle">MemWrite</text></g>
+<g class="tag"><rect x="450.0" y="279" width="64" height="18" rx="9"/><text x="482" y="292" text-anchor="middle">en_BR</text></g>
+<g class="tag"><rect x="1131.0" y="309" width="84" height="18" rx="9"/><text x="1173" y="322" text-anchor="middle">MemToReg</text></g>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<rect x="0" y="0" width="0" height="0"/><text class="nota sm" x="226" y="464" text-anchor="middle">512 bytes, 1 byte por direccion</text><text class="nota sm" x="226" y="477" text-anchor="middle">palabra = {mem[PC], mem[PC+1],</text><text class="nota sm" x="226" y="490" text-anchor="middle">mem[PC+2], mem[PC+3]}</text><text class="nota sm" x="226" y="503" text-anchor="middle">big-endian, 32 bits</text><text class="ancho" x="560" y="333" text-anchor="middle">/32</text><text class="ancho" x="560" y="413" text-anchor="middle">/32</text><text class="ancho" x="566" y="566" text-anchor="middle">/32</text><text class="ancho" x="872" y="436" text-anchor="middle">/32</text><text class="ancho" x="1078" y="453" text-anchor="middle">/32</text><text class="ancho" x="840" y="618" text-anchor="middle">/5</text><text class="ancho" x="560" y="603" text-anchor="middle">/5</text><text class="ancho" x="560" y="633" text-anchor="middle">/5</text><text class="ancho" x="272" y="252" text-anchor="middle">/32</text><text class="ancho" x="838" y="253" text-anchor="middle">/32</text><rect class="riesgo" x="408" y="652" width="168" height="34" rx="6"/><text class="bname sm" x="492" y="667" text-anchor="middle">Unidad de riesgos</text><text class="nota" x="492" y="681" text-anchor="middle">rs, rt contra AW de EX y MEM</text><text class="nota err" x="20" y="532" text-anchor="start">ErrorPC: PC desalineado o >= 512</text><text class="nota err" x="1020" y="600" text-anchor="middle">ErrorDatos: no alineada o >= 256</text><rect class="leyenda" x="16" y="760" width="1238" height="128" rx="8"/><text class="bname sm" x="32" y="786" text-anchor="start">Control de cada buffer (IF/ID, ID/EX, EX/MEM, MEM/WB):</text><text class="leg" x="32" y="808" text-anchor="start">en = 1 carga las entradas; en = 0 las conserva  ·  limpiar = 1 carga ceros (burbuja o instruccion descartada)  ·  valido (1 bit) viaja con la instruccion  ·  rst pone todo en 0</text><text class="leg" x="32" y="830" text-anchor="start">Anchos: IF/ID 65 bits · ID/EX 151 · EX/MEM 110 · MEM/WB 72.  Grupos de control: WB = {en_BR, MemtoReg} · M = {Branch, BranchNE, BranchGTZ, MemRead, MemWrite} · EX = {RegDst, ALUOp, ALUSrc}</text><text class="leg" x="32" y="852" text-anchor="start">Riesgo de datos (detener = 1): PC e IF/ID con en = 0, a ID/EX entra una burbuja.  Branch tomado en MEM (PCSrc): limpiar IF/ID, ID/EX y EX/MEM.  j en ID: limpiar IF/ID.</text><text class="leg" x="32" y="874" text-anchor="start">ErrorPC: deja de buscar y termina lo que ya estaba adentro.  ErrorDatos: congela todo; la instruccion que falla no escribe.  Salidas: error y causa_error.</text></svg>
