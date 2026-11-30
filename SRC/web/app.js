@@ -77,15 +77,21 @@ document.addEventListener('DOMContentLoaded', () => {
             renderAssemblyTable(asmResult.resultado);
 
             if (assembleFeedback) {
+                assembleFeedback.className = 'assemble-msg';
+                void assembleFeedback.offsetWidth; // Reiniciar animación
                 assembleFeedback.className = 'assemble-msg success';
-                assembleFeedback.innerHTML = `✓ Ensamblado exitoso: ${asmResult.totalPalabras} palabras (${asmResult.totalPalabras - asmResult.totalNops} código + ${asmResult.totalNops} NOPs de protección)`;
+                assembleFeedback.innerHTML = `Ensamblado exitoso: ${asmResult.totalPalabras} palabras (${asmResult.totalPalabras - asmResult.totalNops} código + ${asmResult.totalNops} NOPs de protección) — Cargado en ROM (PC = 0x0000)`;
             }
 
             // Actualizar vista completa
             actualizarInterfazCompleta();
 
-            if (notificar && window.innerWidth > 768) {
-                // feedback visual ligero
+            if (notificar && btnAssemble) {
+                const origText = 'Ensamblar y Cargar';
+                btnAssemble.textContent = 'Cargado en ROM';
+                setTimeout(() => {
+                    btnAssemble.textContent = origText;
+                }, 1200);
             }
             return true;
         } catch (err) {

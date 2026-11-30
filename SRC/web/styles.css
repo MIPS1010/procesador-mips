@@ -781,6 +781,26 @@ body {
     font-size: 10px;
 }
 
+.assemble-msg {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.assemble-msg.success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid #10b981;
+    color: #34d399;
+    animation: pulseUpdated 0.6s ease;
+}
+
+.assemble-msg.error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid #ef4444;
+    color: #f87171;
+}
+
 /* ==========================================================================
    VISTA 3: BANCO DE REGISTROS Y MEMORIA DE DATOS
    ========================================================================== */
