@@ -15,3 +15,23 @@ Parte del procesador, a cargo de Leonardo Campos Flores. La parte del simulador 
 **Lo que descarté:** `parameter` y el módulo ShiftLeft2, porque no se vieron en clase, y la primera versión que resolvía los riesgos con `nop`.
 
 **Lo que hice yo:** armé los módulos a partir de las actividades del curso, transcribí y conecté en ModelSim la primera versión del procesador, corregí las conexiones del datapath, decidí resolver los riesgos en hardware y usar el ordenamiento por selección, corrí todas las simulaciones, saqué las capturas y manejé el repositorio.
+
+
+
+## Declaración de uso de IA
+
+Parte correspondiente al simulador web y visualización interactiva ([mips1010.netlify.app](https://mips1010.netlify.app/)), a cargo de **Victor Carreon**. La parte del diseño en hardware la declara Leonardo Campos Flores.
+
+**Herramienta:** Gemini y Antigravity.
+
+| Módulo | Origen y uso de IA | Cómo lo comprobé |
+| :--- | :--- | :--- |
+| Motor de ejecución MIPS (`Decodificador`, `ALU`, `Registros`, `Memoria`) | Desarrollado desde cero por mí con base en la arquitectura vista en clase. La IA solo se utilizó para **comprobar el funcionamiento** de casos borde y validar el flujo de datos entre etapas. | Ejecución paso a paso de programas de prueba (como ordenamiento y saltos) comparando los valores de los registros contra ModelSim. |
+| Depuración y manejo de riesgos (`Stalls`, `Forwarding`, `Branch`) | Lógica base programada por mí. Usé la IA como apoyo para **purgar fallas** de sincronización en los ciclos de reloj y detectar errores de actualización en el *pipeline* al ocurrir saltos. | Pruebas de estrés con instrucciones dependientes consecutivas y verificación visual ciclo por ciclo en la interfaz web. |
+| Diagrama de ciclos y visualización (`Timeline`, `Datapath`) | Diseño estructural propio. La IA me asistió para generar la lógica de renderizado del **diagrama de ciclos** y ajustar el posicionamiento responsivo de los bloques visuales. | Inspección visual en distintos navegadores y validación de que cada etapa (`IF`, `ID`, `EX`, `MEM`, `WB`) coincidiera con el ciclo real. |
+| Ensamblador integrado y carga de código | Traductor de instrucciones a binario/hexadecimal desarrollado por mí. La IA ayudó a **optimizar expresiones regulares** para limpiar comentarios y detectar errores de sintaxis. | Validación cruzada con el ensamblador del proyecto en hardware y pruebas con código malformado para asegurar mensajes de error claros. |
+| Documentación y despliegue (`README` y guía en web) | Redacción base propia; la IA apoyó en estructurar y **pulir la redacción** de las instrucciones de uso y notas técnicas dentro de la interfaz. | Revisión manual de toda la documentación y pruebas de despliegue en producción en Netlify. |
+
+**Lo que descarté:** Sugerencias de la IA para usar librerías externas pesadas de gráficos o *frameworks* complejos para el diagrama de ciclos, optando por una implementación ligera y controlada por mí para mantener el rendimiento del simulador.
+
+**Lo que hice yo:** Diseñé y programé desde cero la arquitectura del simulador web, construí la interfaz de usuario, implementé la lógica de ejecución instrucción por instrucción, conecté la visualización del *datapath* con los estados internos, realicé todas las pruebas de depuración, configuré el repositorio y desplegué la aplicación en Netlify.
