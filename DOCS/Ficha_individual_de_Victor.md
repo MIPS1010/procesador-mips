@@ -1,3 +1,8 @@
+# Ficha individual: Victor Carreon
+
+**Parte a mi cargo:** el ensamblador en Python (`decodificador.py`), el programa de pruebas (`programa.asm`) y el simulador web del pipeline desplegado en Netlify.
+
+
 ## Contribución verificable
 
 - **Commit:** [86f97c0 — Add files via upload](https://github.com/MIPS1010/procesador-mips/commit/86f97c0ff60a901d440324227aaa187ac3532b76)
