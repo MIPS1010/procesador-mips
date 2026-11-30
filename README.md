@@ -442,7 +442,28 @@ Salida en ModelSim de las tres entradas del ordenamiento: el último cambio ocur
 ![Ensamblador](DOCS/capturas/06_ensamblador.png)
 
 La salida completa de ModelSim, con la compilación, las 12 pruebas y las 3 trazas, está en [VERIF/resultados/modelsim_transcript.txt](VERIF/resultados/modelsim_transcript.txt).
+### Capturas del simulador y ensamblador web
 
+- **Ensamblado de instrucciones Tipo R :** Traducción a código máquina de 32 bits para operaciones aritmético-lógicas (`add`, `sub`, `and`, `or`, `nor`, `slt`), mostrando la inserción automática de `NOP` por dependencia de datos en `$9` y retardo tras el salto `j`.
+  ![Instrucciones tipo R](DOCS/capturas/01_tipo_%20r.png)
+
+- **Ensamblado de instrucciones Tipo I :** Codificación de instrucciones con operando inmediato, acceso a memoria y salto condicional (`addi`, `andi`, `ori`, `slti`, `lw`, `sw`, `beq`), resolviendo riesgos de datos y de control mediante `NOP` de protección.
+  ![Instrucciones tipo I](DOCS/capturas/02_tipo_l.png)
+
+- **Ensamblado de instrucciones Tipo J :** Prueba de saltos incondicionales (`j`) hacia adelante y hacia atrás entre etiquetas (`bloque_a`, `bloque_b`), incluyendo el `NOP` de retardo tras cada salto resuelto en etapa ID.
+  ![Instrucciones tipo J](DOCS/capturas/03_tipo_J.png)
+
+- **Ejecución en Ciclo 1 :** Primera instrucción (`0x2008000A`, `addi $t0, $0, 10`) ingresando a la etapa de búsqueda (IF) con `PC = 0x0000` y calculando `PC + 4 = 0x0004`.
+  ![Ciclo 1](DOCS/capturas/ciclo_1.png)
+
+- **Ejecución en Ciclo 2 :** Avance de la primera instrucción a decodificación (ID) con extensión de signo del inmediato (`10`), mientras la segunda instrucción (`0x08000007`, `j bloque_a`) entra a búsqueda (IF).
+  ![Ciclo 2](DOCS/capturas/ciclo_2.png)
+
+- **Ejecución en Ciclo 5 :** Flujo activo en las cinco etapas del *pipeline* simultáneamente; la primera instrucción alcanza la etapa de escritura (WB) preparando el dato `10` para guardarse en el banco de registros.
+  ![Ciclo 5](DOCS/capturas/ciclo_5.png)
+
+- **Estado tras ejecución completa :** Vista final del banco de registros (`$0`–`$31`) y la memoria de datos (RAM de 64 palabras), verificando que el valor `10` (`0x0000000A`) quedó almacenado correctamente en `$8` (`$t0`).
+  ![Ejecución completa](DOCS/capturas/ejecucion_completa.png)
 ## Documentación
 
 - [Arquitectura](DOCS/arquitectura.md) y [diagrama del datapath](DOCS/diagrama_datapath.png)
