@@ -452,7 +452,7 @@ La salida completa de ModelSim, con la compilación, las 12 pruebas y las 3 traz
 - [Cronograma](DOCS/cronograma.md) y [registro de acuerdos](DOCS/registro_acuerdos.md)
 - [Declaración de uso de IA](DOCS/declaracion_ia.md)
 - [Ficha individual de Leonardo](DOCS/ficha_individual_Leonardo.md)
-- - [Ficha individual — Victor Carreon](DOCS/Ficha_individual_de_Victor.md)
+- [Ficha individual — Victor Carreon](DOCS/Ficha_individual_de_Victor.md)
 
 ## Referencias
 
