@@ -12,7 +12,7 @@ Proyecto final de Arquitectura de Computadoras (CUCEI, Universidad de Guadalajar
 | Integrante | Parte |
 |---|---|
 | Leonardo Campos Flores | Procesador en Verilog, ensamblador, pruebas y trazas |
-| Victor Carreon | Simulador web y sitio del reporte |
+| Victor Carreon | Simulador web, decodificador y sitio del reporte |
 
 ## Cómo funciona
 
