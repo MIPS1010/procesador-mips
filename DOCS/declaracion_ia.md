@@ -9,7 +9,7 @@ Parte del procesador, a cargo de Leonardo Campos Flores. La parte del simulador 
 | `Sumador`, `Mux2a1`, `Mux2a1_5`, `SignExt`, `PC`, `ALU`, `ALUControl`, `UnidadControl`, `BancoRegistro` y memorias | Vienen de las actividades anteriores del curso. La IA solo me ayudó a adaptarlos a esta consigna: memoria por bytes, códigos de la tabla, extensión con ceros y registros en 0 | Compilación en ModelSim y pruebas de `VERIF/` |
 | Buffers `IF_ID`, `ID_EX`, `EX_MEM`, `MEM_WB` y `DatapathSegmentado` | Tema que no se vio en clase. La IA me ayudó a armar los buffers y a ubicar tres errores de conexión, que corregí yo en el commit `db918d8` | Simulación en ModelSim |
 | Unidad de riesgos, descarte en saltos y paro por error | Tema que no se vio en clase. La IA me ayudó a diseñarlos | `prueba_riesgos`, `prueba_salto`, `prueba_acceso_invalido` y `prueba_pc_invalido` |
-| Ensamblador y ordenamiento | La IA me ayudó a escribir el ensamblador, el programa y sus tres entradas | Listado comparado con la tabla de la consigna; las tres entradas dan el resultado esperado |
+| Ensamblador y ordenamiento | La primera versión del ensamblador es de Victor (commit `86f97c0`). La IA me ayudó a adaptarla a la imagen por bytes y a los códigos de la consigna, y a escribir el ordenamiento y sus tres entradas | Listado comparado con la tabla de la consigna; las tres entradas dan el resultado esperado |
 | Pruebas, trazas, README y `DOCS/` | La IA me ayudó a escribirlos y redactarlos a partir de lo que hice | 12 de 12 pruebas pasan en ModelSim; revisé cada dato contra la simulación |
 
 **Lo que descarté:** `parameter` y el módulo ShiftLeft2, porque no se vieron en clase, y la primera versión que resolvía los riesgos con `nop`.

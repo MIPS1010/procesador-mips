@@ -209,7 +209,8 @@ class MIPSPipelineSimulator {
                 c.BranchGTZ = 1;
                 c.ALUOp = 0b001;
                 break;
-            case 0b001000: // addi
+            case 0b001000: // addi (codigo anterior)
+            case 0b001001: // addi / addiu
                 c.ALUSrc = 1;
                 c.en_BR = 1;
                 c.ALUOp = 0b000;
@@ -248,8 +249,8 @@ class MIPSPipelineSimulator {
             case 0b101: return 0b111; // SLT (slti)
             case 0b010: // R-Type según funct
                 switch (funct) {
-                    case 0b100000: return 0b010; // ADD
-                    case 0b100010: return 0b110; // SUBTRACT
+                    case 0b100000: case 0b100001: return 0b010; // ADD
+                    case 0b100010: case 0b100011: return 0b110; // SUBTRACT
                     case 0b100100: return 0b000; // AND
                     case 0b100101: return 0b001; // OR
                     case 0b100111: return 0b100; // NOR

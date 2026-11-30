@@ -5,7 +5,7 @@
 
 const PROGRAMAS_MIPS = {
     'proyecto_completo': {
-        nombre: '1. Algoritmo Completo del Proyecto (17 Instrucciones)',
+        nombre: '1. Programa de prueba (17 instrucciones)',
         descripcion: 'Ejecuta las 17 instrucciones del set con valores iniciales de las diapositivas 26-28. Incluye ciclo acumulador y comprobación de saltos.',
         codigo: `# ===========================================================================
 #  Programa de prueba - 17 instrucciones
@@ -184,9 +184,9 @@ alto:   j    alto
         add  $t0, $7, $9        # $t0 ($8)  = 100 + 25 = 125
         sub  $t1, $10, $7       # $t1 ($9)  = 220 - 100 = 120
         and  $t2, $7, $10       # $t2 ($10) = 100 AND 220 = 68
-        or   $t3, $7, $9        # $t3 ($11) = 100 OR 25 = 125
-        nor  $t4, $7, $9        # $t4 ($12) = NOR(100, 25) = -126
-        slt  $t5, $9, $7        # $t5 ($13) = (25 < 100) ? 1 : 0 -> 1
+        or   $t3, $7, $9        # $t3 ($11) = 100 OR 120 = 124 ($9 ya vale 120)
+        nor  $t4, $7, $9        # $t4 ($12) = NOR(100, 120) = -125
+        slt  $t5, $9, $7        # $t5 ($13) = (120 < 100) ? 1 : 0 -> 0
 fin_r:  j    fin_r
 `
     },

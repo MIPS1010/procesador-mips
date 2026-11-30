@@ -11,8 +11,8 @@ Proyecto final de Arquitectura de Computadoras (CUCEI, Universidad de Guadalajar
 
 | Integrante | Parte |
 |---|---|
-| Leonardo Campos Flores | Procesador en Verilog, ensamblador, pruebas y trazas |
-| Victor Carreon | Simulador web, decodificador y sitio del reporte |
+| Leonardo Campos Flores | Procesador en Verilog, versión final del ensamblador (imagen por bytes), pruebas y trazas |
+| Victor Carreon | Primera versión del ensamblador, simulador web y sitio del reporte |
 
 ## Cómo funciona
 
@@ -443,6 +443,8 @@ Salida en ModelSim de las tres entradas del ordenamiento: el último cambio ocur
 
 La salida completa de ModelSim, con la compilación, las 12 pruebas y las 3 trazas, está en [VERIF/resultados/modelsim_transcript.txt](VERIF/resultados/modelsim_transcript.txt).
 ### Capturas del simulador y ensamblador web
+
+El simulador web tiene su propio ensamblador: resuelve los riesgos insertando `nop`, mientras que el procesador en Verilog los resuelve en hardware. Estas capturas se tomaron antes de ajustar el simulador web a las codificaciones de la consigna (`add` 0x21, `sub` 0x23, `addi` 0x09); por eso muestran los códigos anteriores (0x20, 0x22 y 0x08).
 
 - **Ensamblado de instrucciones Tipo R :** Traducción a código máquina de 32 bits para operaciones aritmético-lógicas (`add`, `sub`, `and`, `or`, `nor`, `slt`), mostrando la inserción automática de `NOP` por dependencia de datos en `$9` y retardo tras el salto `j`.
   ![Instrucciones tipo R](DOCS/capturas/01_tipo_%20r.png)

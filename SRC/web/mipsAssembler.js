@@ -19,8 +19,8 @@
 const TAM_MEMORIA = 128; // Palabras de memoria de instrucciones
 
 const TIPO_R = {
-    'add': 0b100000,
-    'sub': 0b100010,
+    'add': 0b100001,
+    'sub': 0b100011,
     'and': 0b100100,
     'or':  0b100101,
     'nor': 0b100111,
@@ -28,7 +28,8 @@ const TIPO_R = {
 };
 
 const TIPO_I_ARIT = {
-    'addi': 0b001000,
+    'addi': 0b001001,
+    'addiu': 0b001001,
     'slti': 0b001010,
     'andi': 0b001100,
     'ori':  0b001101,
