@@ -5,7 +5,7 @@
 
 const PROGRAMAS_MIPS = {
     'proyecto_completo': {
-        nombre: '1. Programa Completo del Proyecto (17 Instrucciones)',
+        nombre: '1. Algoritmo Completo del Proyecto (17 Instrucciones)',
         descripcion: 'Ejecuta las 17 instrucciones del set con valores iniciales de las diapositivas 26-28. Incluye ciclo acumulador y comprobación de saltos.',
         codigo: `# ===========================================================================
 #  Programa de prueba - 17 instrucciones
@@ -170,6 +170,70 @@ bucle_fib:
 
 fin_fib:
 alto:   j    alto
+`
+    },
+
+    'ejemplo_tipo_r': {
+        nombre: '6. Ejemplo Tipo R (add, sub, and, or, nor, slt)',
+        descripcion: 'Demuestra todas las instrucciones de formato Tipo R operando sobre registros.',
+        codigo: `# ===========================================================================
+#  Ejemplo Tipo R - Formato: [op(6) | rs(5) | rt(5) | rd(5) | shamt(5) | funct(6)]
+#  Valores iniciales del banco: $7=100, $8=125, $9=25, $10=220
+# ===========================================================================
+
+        add  $t0, $7, $9        # $t0 ($8)  = 100 + 25 = 125
+        sub  $t1, $10, $7       # $t1 ($9)  = 220 - 100 = 120
+        and  $t2, $7, $10       # $t2 ($10) = 100 AND 220 = 68
+        or   $t3, $7, $9        # $t3 ($11) = 100 OR 25 = 125
+        nor  $t4, $7, $9        # $t4 ($12) = NOR(100, 25) = -126
+        slt  $t5, $9, $7        # $t5 ($13) = (25 < 100) ? 1 : 0 -> 1
+fin_r:  j    fin_r
+`
+    },
+
+    'ejemplo_tipo_i': {
+        nombre: '7. Ejemplo Tipo I (addi, andi, ori, slti, lw, sw, beq)',
+        descripcion: 'Demuestra instrucciones de formato Tipo I: inmediatas, acceso a memoria RAM y salto condicional.',
+        codigo: `# ===========================================================================
+#  Ejemplo Tipo I - Formato: [op(6) | rs(5) | rt(5) | inmediato(16)]
+#  Valores iniciales: $15=20, $16=24, MD[21]=120
+# ===========================================================================
+
+        addi $s0, $0, 15        # $s0 = 0 + 15 = 15
+        andi $s1, $s0, 7        # $s1 = 15 AND 7 = 7
+        ori  $s2, $s1, 8        # $s2 = 7 OR 8 = 15
+        slti $s3, $s1, 10       # $s3 = (7 < 10) ? 1 : 0 -> 1
+        lw   $s4, 1($15)        # $s4 = MD[20 + 1] = 120
+        sw   $s4, 0($16)        # MD[24] = 120
+        beq  $s0, $s2, ok_i     # 15 == 15 -> salta a ok_i
+        addi $s5, $0, 99        # NO se ejecuta si beq funciona
+ok_i:   addi $s5, $0, 1         # $s5 = 1
+fin_i:  j    fin_i
+`
+    },
+
+    'ejemplo_tipo_j': {
+        nombre: '8. Ejemplo Tipo J (Saltos incondicionales j)',
+        descripcion: 'Demuestra el formato Tipo J [op(6) | target(26)] decidido en etapa ID.',
+        codigo: `# ===========================================================================
+#  Ejemplo Tipo J - Formato: [op=000010(6) | target(26)]
+#  El salto j se resuelve en la etapa ID (lleva 1 NOP de retardo)
+# ===========================================================================
+
+        addi $t0, $0, 10        # $t0 = 10
+        j    bloque_a           # salta directo a bloque_a
+
+        addi $t0, $0, 999       # instruccion saltada (no se ejecuta)
+
+bloque_b:
+        addi $t2, $0, 30        # $t2 = 30
+        j    fin_j              # termina
+
+bloque_a:
+        addi $t1, $0, 20        # $t1 = 20
+        j    bloque_b           # salta hacia atras a bloque_b
+
+fin_j:  j    fin_j
 `
     }
 };
